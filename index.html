@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우리들의 달콤한 신혼 & 내 집 마련 🏡💍</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js (시각적 차트용) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: 귀여운 느낌의 Jua & 깔끔한 Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cute': ['"Jua"', 'sans-serif'],
+                        'sans': ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            pink: '#FFE4E6',
+                            pinkDark: '#FB7185',
+                            peach: '#FFEDD5',
+                            peachDark: '#F97316',
+                            mint: '#D1FAE5',
+                            mintDark: '#10B981',
+                            sky: '#E0F2FE',
+                            skyDark: '#0EA5E9',
+                            lavender: '#EDE9FE',
+                            lavenderDark: '#8B5CF6',
+                            cream: '#FFFBEB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFF9F9;
+            background-image: radial-gradient(#FFE4E6 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .font-cute {
+            font-family: 'Jua', sans-serif;
+        }
+        /* 부드러운 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF1F2; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDA4AF; 
+            border-radius: 10px;
+        }
+        /* 프로그레스 바 애니메이션 */
+        .progress-bar-fill {
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* 카드 호버 효과 */
+        .cute-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cute-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(251, 113, 133, 0.15);
+        }
+    </style>
+</head>
+<body class="text-gray-700 pb-20">
+
+    <!-- 상단 네비게이션 / 헤더 -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b-2 border-rose-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl animate-bounce">🏡</span>
+                <div>
+                    <h1 class="font-cute text-xl sm:text-2xl text-rose-500 tracking-wide">우리들의 신혼 & 내 집 마련 대작전!</h1>
+                    <p class="text-xs text-gray-400">티끌 모아 태산! 한눈에 보는 우리의 미래 ✨</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- GitHub 동기화 상태 및 설정 버튼 -->
+                <span id="sync-status" class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-600 text-xs font-bold px-3 py-1.5 rounded-full border border-amber-200">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    ⚙️ 동기화 연결 필요
+                </span>
+                <button onclick="toggleModal('github-sync-modal')" class="bg-gray-800 hover:bg-gray-900 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition flex items-center gap-1" title="GitHub 저장소와 실시간 연동">
+                    <i class="fa-brands fa-github"></i> 동기화 설정
+                </button>
+                <button onclick="copyShareUrl()" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-sm transition flex items-center gap-1" title="남자친구에게 보낼 사이트 주소 복사">
+                    <i class="fa-solid fa-link"></i> 주소 복사
+                </button>
+                <button onclick="resetAllData()" class="bg-gray-100 hover:bg-gray-200 text-gray-500 text-xs px-3 py-1.5 rounded-full transition" title="샘플 데이터로 초기화">
+                    <i class="fa-solid fa-rotate-right"></i> 초기화
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 토스트 알림창 (alert 대체용) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-gray-800 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center gap-2 text-sm font-medium">
+        <span id="toast-icon">💖</span>
+        <span id="toast-msg">알림 메시지</span>
+    </div>
+
+    <!-- 메인 컨테이너 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+
+        <!-- 1. 최상단: 전체 요약 대시보드 (총 필요 예산 vs 현재 모은 돈) -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-md relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 text-8xl opacity-10 pointer-events-none">💍</div>
+            
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <!-- 왼쪽: 텍스트 및 전체 진행률 -->
+                <div class="w-full lg:w-2/3 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-600 px-3 py-1 rounded-full text-xs font-bold">
+                        <span>🔥 전체 목표 달성 현황</span>
+                    </div>
+                    <h2 class="font-cute text-2xl sm:text-3xl text-gray-800">
+                        목표까지 <span id="total-remaining-pct" class="text-rose-500 text-3xl sm:text-4xl">0%</span> 남았어요! 조금만 더 힘내자! 💪
+                    </h2>
+                    
+                    <!-- 프로그레스 바 -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span class="text-emerald-600">현재 모은 돈: <span id="total-saved-display">0</span>만원</span>
+                            <span class="text-rose-500">총 필요 예산: <span id="total-needed-display">0</span>만원</span>
+                        </div>
+                        <div class="w-full h-7 bg-rose-50 rounded-full p-1 border border-rose-200 relative overflow-hidden">
+                            <div id="total-progress-bar" class="progress-bar-fill h-full bg-gradient-to-r from-rose-400 via-pink-400 to-orange-400 rounded-full flex items-center justify-end pr-2 text-white text-xs font-bold" style="width: 0%">
+                                <span id="total-achieved-pct">0%</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 text-right">
+                            앞으로 더 모아야 할 금액: <strong id="total-shortfall-display" class="text-rose-600 text-sm">0만원</strong>
+                        </p>
+                    </div>
+
+                    <!-- 카테고리별 미니 요약 뱃지 -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-2">
+                        <div class="bg-sky-50 p-3 rounded-2xl border border-sky-100 text-center">
+                            <div class="text-xs text-sky-600 font-bold mb-1">🏠 집 구매 & 수리</div>
+                            <div id="summary-house" class="font-cute text-base sm:text-lg text-gray-800">0만원</div>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100 text-center">
+                            <div class="text-xs text-amber-600 font-bold mb-1">📺 가전 & 혼수</div>
+                            <div id="summary-appliance" class="font-cute text-base sm:text-lg text-gray-800">0만원</div>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-2xl border border-purple-100 text-center">
+                            <div class="text-xs text-purple-600 font-bold mb-1">💒 결혼식 & 스냅</div>
+                            <div id="summary-wedding" class="font-cute text-base sm:text-lg text-gray-800">0만원</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 도넛 차트 시각화 -->
+                <div class="w-full lg:w-1/3 flex flex-col items-center justify-center bg-rose-50/50 p-4 rounded-2xl border border-rose-100">
+                    <h3 class="font-cute text-base text-gray-600 mb-2">📊 예산 비중 한눈에 보기</h3>
+                    <div class="w-48 h-48 relative">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 커플 공동 저축 & 디데이 목표 (여러 개 추가 가능) -->
+        <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🐷</span>
+                    <h2 class="font-cute text-xl sm:text-2xl text-gray-800">우리의 저축 통장 & 디데이 목표</h2>
+                </div>
+                <button onclick="toggleModal('goal-modal')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-sm transition flex items-center gap-1">
+                    <i class="fa-solid fa-plus"></i> 새 저축 목표 추가
+                </button>
+            </div>
+
+            <!-- 저축 목표 카드 그리드 -->
+            <div id="savings-goals-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 자바스크립트로 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 (모바일/데스크탑 모두 한눈에 전환 또는 전체 보기 가능) -->
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-rose-100 flex flex-wrap gap-2 justify-center sm:justify-start">
+            <button onclick="switchTab('all')" id="tab-all" class="tab-btn bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-sm transition">👀 전체 한눈에 보기</button>
+            <button onclick="switchTab('house')" id="tab-house" class="tab-btn bg-gray-100 text-gray-600 hover:bg-sky-50 font-bold px-4 py-2 rounded-xl text-sm transition">🏠 집 구매/세금/리모델링</button>
+            <button onclick="switchTab('wishlist')" id="tab-wishlist" class="tab-btn bg-gray-100 text-gray-600 hover:bg-teal-50 font-bold px-4 py-2 rounded-xl text-sm transition">📍 찜한 매물 리스트</button>
+            <button onclick="switchTab('appliance')" id="tab-appliance" class="tab-btn bg-gray-100 text-gray-600 hover:bg-amber-50 font-bold px-4 py-2 rounded-xl text-sm transition">📺 가전/가구 예산</button>
+            <button onclick="switchTab('wedding')" id="tab-wedding" class="tab-btn bg-gray-100 text-gray-600 hover:bg-purple-50 font-bold px-4 py-2 rounded-xl text-sm transition">💒 결혼식 & 스냅 준비</button>
+        </div>
+
+        <!-- 3. 집 구매 자금 & 부대비용 (매매가, 리모델링, 중도금, 복비, 세금체납/취득세 등) -->
+        <section id="sec-house" class="tab-section bg-white rounded-3xl p-6 border-2 border-sky-200 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-4">
+                <div>
+                    <span class="bg-sky-100 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-full">꼼꼼 체크!</span>
+                    <h2 class="font-cute text-xl sm:text-2xl text-gray-800 mt-1">🏠 내 집 마련 & 부대비용 계산기</h2>
+                    <p class="text-xs text-gray-500">집값 외에 리모델링, 복비(중개수수료), 취득세, 세금체납 정산 등 숨은 비용을 모두 정리해요!</p>
+                </div>
+                <div class="text-right bg-sky-50 px-4 py-2 rounded-2xl border border-sky-200">
+                    <span class="text-xs text-sky-600 font-bold block">집 관련 총 필요 금액</span>
+                    <span id="house-total-cost" class="font-cute text-xl sm:text-2xl text-sky-700">0만원</span>
+                </div>
+            </div>
+
+            <!-- 항목 추가 폼 -->
+            <form onsubmit="addHouseItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-sky-50/50 p-3 rounded-2xl border border-sky-100">
+                <select id="house-cat" class="sm:col-span-3 bg-white border border-sky-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-400">
+                    <option value="매매/중도금">🏠 매매대금/중도금</option>
+                    <option value="리모델링/수리">🔨 리모델링/수리</option>
+                    <option value="복비/법무사">🤝 복비/법무사비</option>
+                    <option value="세금/체납정산">🧾 취득세/세금체납</option>
+                    <option value="기타부대비용">📦 이사/기타비용</option>
+                </select>
+                <input type="text" id="house-name" placeholder="세부 내용 (예: 잔금, 샷시 수리, 양도/취득세)" required class="sm:col-span-4 bg-white border border-sky-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-400">
+                <input type="number" id="house-amount" placeholder="금액 (만원 단위)" required min="0" class="sm:col-span-3 bg-white border border-sky-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-sky-400">
+                <button type="submit" class="sm:col-span-2 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl py-2 text-sm transition">
+                    + 추가하기
+                </button>
+            </form>
+
+            <!-- 리스트 -->
+            <div id="house-list" class="space-y-2">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 4. 가고 싶은 집 매물 위시리스트 (링크, 평수, 위치, 매매가) -->
+        <section id="sec-wishlist" class="tab-section bg-white rounded-3xl p-6 border-2 border-teal-200 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-4">
+                <div>
+                    <span class="bg-teal-100 text-teal-700 text-xs font-bold px-2.5 py-1 rounded-full">드림 하우스</span>
+                    <h2 class="font-cute text-xl sm:text-2xl text-gray-800 mt-1">📍 우리가 찜한 매물 리스트</h2>
+                    <p class="text-xs text-gray-500">마음에 드는 집 링크, 위치, 평수, 가격을 저장해두고 비교해보세요!</p>
+                </div>
+                <button onclick="toggleModal('house-wish-modal')" class="bg-teal-500 hover:bg-teal-600 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-sm transition">
+                    + 매물 찜하기
+                </button>
+            </div>
+
+            <div id="wishlist-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 5. 가전 & 혼수 예산 자동 계산기 -->
+        <section id="sec-appliance" class="tab-section bg-white rounded-3xl p-6 border-2 border-amber-200 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-4">
+                <div>
+                    <span class="bg-amber-100 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full">자동 합산</span>
+                    <h2 class="font-cute text-xl sm:text-2xl text-gray-800 mt-1">📺 신혼 가전 & 가구 예산표</h2>
+                    <p class="text-xs text-gray-500">냉장고, 세탁기, TV 등 금액을 입력하거나 수정하면 총계가 자동으로 계산됩니다!</p>
+                </div>
+                <div class="text-right bg-amber-50 px-4 py-2 rounded-2xl border border-amber-200">
+                    <span class="text-xs text-amber-600 font-bold block">가전/가구 총계</span>
+                    <span id="appliance-total-cost" class="font-cute text-xl sm:text-2xl text-amber-600">0만원</span>
+                </div>
+            </div>
+
+            <!-- 가전 추가 폼 -->
+            <form onsubmit="addApplianceItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-amber-50/50 p-3 rounded-2xl border border-amber-100">
+                <input type="text" id="app-name" placeholder="품목명 (예: 비스포크 냉장고, 건조기)" required class="sm:col-span-5 bg-white border border-amber-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                <input type="text" id="app-memo" placeholder="모델명/메모 (예: 4도어 키친핏)" class="sm:col-span-3 bg-white border border-amber-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                <input type="number" id="app-amount" placeholder="예산 (만원)" required min="0" class="sm:col-span-2 bg-white border border-amber-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                <button type="submit" class="sm:col-span-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl py-2 text-sm transition">
+                    + 추가
+                </button>
+            </form>
+
+            <!-- 가전 리스트 (가격 바로 수정 가능) -->
+            <div id="appliance-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 6. 결혼식 & 웨딩 준비 (예식장, 스드메, 스냅, 본식 등) -->
+        <section id="sec-wedding" class="tab-section bg-white rounded-3xl p-6 border-2 border-purple-200 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-100 pb-4">
+                <div>
+                    <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2.5 py-1 rounded-full">인생의 한 번!</span>
+                    <h2 class="font-cute text-xl sm:text-2xl text-gray-800 mt-1">💒 우리의 결혼식 & 웨딩 플랜</h2>
+                    <p class="text-xs text-gray-500">어디서 결혼할지, 예식비용과 본식 스냅, 스드메 등 세부 계획을 세워보세요!</p>
+                </div>
+                <div class="text-right bg-purple-50 px-4 py-2 rounded-2xl border border-purple-200">
+                    <span class="text-xs text-purple-600 font-bold block">결혼식 총 예산</span>
+                    <span id="wedding-total-cost" class="font-cute text-xl sm:text-2xl text-purple-700">0만원</span>
+                </div>
+            </div>
+
+            <!-- 웨딩 기본 정보 카드 (예식장소, 날짜, 컨셉) -->
+            <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-2xl border border-purple-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label class="text-xs font-bold text-purple-700 block mb-1">📍 희망 예식 지역 / 웨딩홀</label>
+                    <input type="text" id="wedding-venue" onchange="saveWeddingInfo()" placeholder="예: 울산 ○○컨벤션 단독홀" class="w-full bg-white border border-purple-200 rounded-xl px-3 py-1.5 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-purple-700 block mb-1">📅 목표 결혼 예정일</label>
+                    <input type="date" id="wedding-date" onchange="saveWeddingInfo()" class="w-full bg-white border border-purple-200 rounded-xl px-3 py-1.5 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-purple-700 block mb-1">✨ 우리만의 웨딩 메모</label>
+                    <input type="text" id="wedding-note" onchange="saveWeddingInfo()" placeholder="예: 밝은 채플홀, 식대 맛있고 주차 편한 곳!" class="w-full bg-white border border-purple-200 rounded-xl px-3 py-1.5 text-sm">
+                </div>
+            </div>
+
+            <!-- 결혼식 세부 항목 추가 폼 -->
+            <form onsubmit="addWeddingItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-purple-50/50 p-3 rounded-2xl border border-purple-100">
+                <select id="wed-cat" class="sm:col-span-3 bg-white border border-purple-200 rounded-xl px-3 py-2 text-sm">
+                    <option value="웨딩홀/식대">🏛️ 웨딩홀/식대</option>
+                    <option value="스드메">👗 스드메(스튜디오/드레스/메이크업)</option>
+                    <option value="본식스냅/DVD">📸 본식스냅/영상DVD</option>
+                    <option value="예물/예단/반지">💍 웨딩밴드/예물</option>
+                    <option value="신혼여행">✈️ 신혼여행</option>
+                    <option value="기타웨딩">💐 청첩장/사회/축가/기타</option>
+                </select>
+                <input type="text" id="wed-name" placeholder="상세 내용 (예: 아이폰스냅 추가, 2인 작가)" required class="sm:col-span-4 bg-white border border-purple-200 rounded-xl px-3 py-2 text-sm">
+                <input type="number" id="wed-amount" placeholder="예산 (만원)" required min="0" class="sm:col-span-3 bg-white border border-purple-200 rounded-xl px-3 py-2 text-sm">
+                <button type="submit" class="sm:col-span-2 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded-xl py-2 text-sm transition">
+                    + 추가
+                </button>
+            </form>
+
+            <!-- 결혼식 항목 리스트 -->
+            <div id="wedding-list" class="space-y-2">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= 모달 1: 새 저축 목표 추가 ================= -->
+    <div id="goal-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-emerald-200 shadow-xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-cute text-xl text-emerald-600">🐷 새 저축 목표 만들기</h3>
+                <button onclick="toggleModal('goal-modal')" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <form onsubmit="addSavingsGoal(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-gray-600">목표 이름</label>
+                    <input type="text" id="goal-title" placeholder="예: 내 집 마련 종잣돈 통장" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">현재 모은 금액 (만원)</label>
+                        <input type="number" id="goal-current" placeholder="예: 3500" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">최종 목표 금액 (만원)</label>
+                        <input type="number" id="goal-target" placeholder="예: 10000" required min="1" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">목표 달성 디데이 날짜</label>
+                    <input type="date" id="goal-date" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl transition">
+                    목표 등록하기! 🎉
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 모달 2: 희망 매물 추가 ================= -->
+    <div id="house-wish-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-teal-200 shadow-xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-cute text-xl text-teal-600">🏡 가고 싶은 집 찜하기</h3>
+                <button onclick="toggleModal('house-wish-modal')" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <form onsubmit="addWishlistHouse(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-gray-600">아파트/단지명 & 위치</label>
+                    <input type="text" id="wish-title" placeholder="예: 중구 우정동 ○○푸르지오" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">평수 (평)</label>
+                        <input type="text" id="wish-size" placeholder="예: 34평 (84㎡)" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">매매가 (만원)</label>
+                        <input type="number" id="wish-price" placeholder="예: 45000 (4억5천)" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">매물 링크 (네이버 부동산, 호갱노노 등)</label>
+                    <input type="url" id="wish-link" placeholder="https://..." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">특징 메모</label>
+                    <input type="text" id="wish-memo" placeholder="예: 남향, 올수리 되어있음, 역세권" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                </div>
+                <button type="submit" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-2.5 rounded-xl transition">
+                    위시리스트에 저장! 💖
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= 모달 3: GitHub 초간단 동기화 설정 ================= -->
+    <div id="github-sync-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-gray-200 shadow-xl space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-cute text-xl text-gray-800"><i class="fa-brands fa-github"></i> GitHub 커플 자동 동기화</h3>
+                <button onclick="toggleModal('github-sync-modal')" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed bg-rose-50 p-3 rounded-2xl border border-rose-100">
+                파이어베이스 없이 <strong>지금 만든 GitHub 저장소</strong>를 데이터베이스로 써서 둘이 함께 실시간으로 보고 수정할 수 있어요! (최초 1회만 입력하면 기기에 기억됩니다)
+            </p>
+            <form onsubmit="saveGithubConfig(event)" class="space-y-3">
+                <div>
+                    <label class="text-xs font-bold text-gray-600">GitHub 아이디</label>
+                    <input type="text" id="gh-owner" value="smj4050-maker" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1 bg-gray-50">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">저장소 이름</label>
+                    <input type="text" id="gh-repo" value="our-wedding" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1 bg-gray-50">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">GitHub 비밀번호(토큰)</label>
+                    <input type="password" id="gh-token" placeholder="ghp_로 시작하는 토큰 입력" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm mt-1">
+                    <a href="https://github.com/settings/tokens/new?description=our-wedding&scopes=repo" target="_blank" class="inline-block text-xs text-blue-600 underline mt-1">
+                        👉 여기를 눌러 토큰 바로 발급받기 (맨 아래 초록색 Generate token 클릭!)
+                    </a>
+                </div>
+                <button type="submit" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-2.5 rounded-xl transition">
+                    연결하고 실시간 동기화 시작! 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 초기 샘플 데이터 ====================
+        const defaultData = {
+            savingsGoals: [
+                { id: 1, title: '🏡 내 집 마련 종잣돈 통장', current: 4500, target: 12000, date: '2028-05-01' },
+                { id: 2, title: '💍 결혼식 & 신혼여행 통장', current: 1800, target: 3500, date: '2027-10-16' }
+            ],
+            houseItems: [
+                { id: 101, category: '매매/중도금', name: '아파트 매매가 (예상)', amount: 35000, done: false },
+                { id: 102, category: '리모델링/수리', name: '전체 인테리어 및 샷시/도배 수리', amount: 2500, done: false },
+                { id: 103, category: '복비/법무사', name: '부동산 중개수수료(복비) 및 법무사 등기비', amount: 250, done: false },
+                { id: 104, category: '세금/체납정산', name: '취득세 및 재산세/관리비/체납 정산 확인', amount: 450, done: false }
+            ],
+            wishlistHouses: [
+                { id: 201, title: '울산 중구 ○○센트럴파크', size: '33평 (84㎡)', price: 38000, link: 'https://land.naver.com', memo: '남향, 역세권, 리모델링 필요함' }
+            ],
+            appliances: [
+                { id: 301, name: '비스포크/오브제 냉장고', memo: '4도어 키친핏', amount: 280 },
+                { id: 302, name: '워시타워 (세탁기+건조기)', memo: '일체형 24kg', amount: 260 },
+                { id: 303, name: '거실 TV (75인치)', memo: '벽걸이 설치 포함', amount: 220 },
+                { id: 304, name: '시스템/스탠드 에어컨', memo: '2in1 멀티형', amount: 240 },
+                { id: 305, name: '침대 매트리스 & 프레임', memo: '라지킹 사이즈', amount: 300 },
+                { id: 306, name: '거실 소파 & 식탁 세트', memo: '4인용 세라믹 식탁', amount: 250 }
+            ],
+            weddingInfo: {
+                venue: '울산 ○○웨딩컨벤션 그랜드홀',
+                date: '2027-10-16',
+                note: '밝고 화사한 채플 느낌! 주차 편하고 식대 맛있는 곳으로 픽!'
+            },
+            weddingItems: [
+                { id: 401, category: '웨딩홀/식대', name: '대관료 + 보증인원 200명 식대', amount: 1400, done: false },
+                { id: 402, category: '스드메', name: '스튜디오 촬영 + 본식 드레스/메이크업', amount: 350, done: false },
+                { id: 403, category: '본식스냅/DVD', name: '본식 스냅 2인 작가 + 아이폰 스냅 추가', amount: 150, done: false },
+                { id: 404, category: '예물/예단/반지', name: '커플 웨딩밴드', amount: 250, done: false },
+                { id: 405, category: '신혼여행', name: '유럽 또는 휴양지 허니문 (항공+숙소)', amount: 700, done: false }
+            ]
+        };
+
+        let appData = JSON.parse(localStorage.getItem('ourWeddingLocalData')) || JSON.parse(JSON.stringify(defaultData));
+        let budgetChartInstance = null;
+        let currentFileSha = null;
+        let syncInterval = null;
+
+        // GitHub 설정 불러오기 (URL 해시나 로컬스토리지 지원)
+        function getGithubConfig() {
+            // URL에 토큰이 공유되어 들어온 경우 자동 저장
+            if (window.location.hash.startsWith('#sync=')) {
+                try {
+                    const decoded = JSON.parse(atob(window.location.hash.replace('#sync=', '')));
+                    localStorage.setItem('ourWeddingGhConfig', JSON.stringify(decoded));
+                    history.replaceState(null, null, ' '); // 주소창 깔끔하게 정리
+                } catch (e) {}
+            }
+            const saved = localStorage.getItem('ourWeddingGhConfig');
+            return saved ? JSON.parse(saved) : null;
+        }
+
+        // GitHub 토큰 설정 저장
+        window.saveGithubConfig = async function(e) {
+            e.preventDefault();
+            const config = {
+                owner: document.getElementById('gh-owner').value.trim(),
+                repo: document.getElementById('gh-repo').value.trim(),
+                token: document.getElementById('gh-token').value.trim()
+            };
+            localStorage.setItem('ourWeddingGhConfig', JSON.stringify(config));
+            toggleModal('github-sync-modal');
+            openToast('GitHub 저장소와 연결을 시작합니다! 🔄');
+            await initGithubSync();
+        };
+
+        // GitHub에서 최신 데이터 가져오기
+        async function fetchFromGithub(isSilent = false) {
+            const cfg = getGithubConfig();
+            if (!cfg) return;
+
+            const statusEl = document.getElementById('sync-status');
+            try {
+                const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/couple_data.json?t=${Date.now()}`;
+                const res = await fetch(url, {
+                    headers: {
+                        'Authorization': `token ${cfg.token}`,
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+
+                if (res.status === 200) {
+                    const data = await res.json();
+                    currentFileSha = data.sha;
+                    // 한글 깨짐 방지 디코딩
+                    const jsonStr = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+                    const cloudData = JSON.parse(jsonStr);
+                    
+                    // 변경사항이 있을 때만 화면 갱신
+                    if (JSON.stringify(appData) !== JSON.stringify(cloudData)) {
+                        appData = cloudData;
+                        localStorage.setItem('ourWeddingLocalData', JSON.stringify(appData));
+                        renderAll();
+                        if (!isSilent) openToast('남자친구/내 최신 내역을 불러왔어요! 💖');
+                    }
+                    updateStatusBadge(true);
+                } else if (res.status === 404) {
+                    // 최초 연결 시 파일 생성
+                    await saveToGithub();
+                    updateStatusBadge(true);
+                } else {
+                    updateStatusBadge(false, '토큰 권한 확인 필요');
+                }
+            } catch (err) {
+                console.error(err);
+                updateStatusBadge(false, '연결 오류');
+            }
+        }
+
+        // GitHub에 데이터 저장하기
+        async function saveToGithub() {
+            const cfg = getGithubConfig();
+            if (!cfg) return;
+
+            try {
+                const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/couple_data.json`;
+                // 한글 깨짐 방지 인코딩
+                const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(appData, null, 2))));
+                
+                const body = {
+                    message: '💑 커플 신혼 대시보드 데이터 업데이트',
+                    content: contentBase64
+                };
+                if (currentFileSha) {
+                    body.sha = currentFileSha;
+                }
+
+                const res = await fetch(url, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${cfg.token}`,
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body)
+                });
+
+                if (res.ok) {
+                    const resData = await res.json();
+                    currentFileSha = resData.content.sha;
+                    updateStatusBadge(true);
+                } else if (res.status === 409) {
+                    // 동시 수정 충돌 시 최신 버전 다시 받아서 재시도
+                    await fetchFromGithub(true);
+                }
+            } catch (err) {
+                console.error('저장 실패:', err);
+            }
+        }
+
+        function updateStatusBadge(isConnected, errMsg = '') {
+            const statusEl = document.getElementById('sync-status');
+            if (isConnected) {
+                statusEl.className = "inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1.5 rounded-full border border-emerald-200";
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> 💑 우리 둘 실시간 동기화 중`;
+            } else {
+                statusEl.className = "inline-flex items-center gap-1.5 bg-rose-50 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-full border border-rose-200";
+                statusEl.innerHTML = `⚠️ ${errMsg || '동기화 설정 필요'}`;
+            }
+        }
+
+        async function initGithubSync() {
+            const cfg = getGithubConfig();
+            if (!cfg) return;
+
+            await fetchFromGithub(true);
+            if (syncInterval) clearInterval(syncInterval);
+            // 5초마다 자동 동기화 체크
+            syncInterval = setInterval(() => fetchFromGithub(true), 5000);
+        }
+
+        // 남자친구에게 보낼 자동 연동 주소 복사 (토큰 포함 링크 생성으로 남친은 클릭 한 번이면 끝!)
+        window.copyShareUrl = function() {
+            const cfg = getGithubConfig();
+            let shareUrl = window.location.href.split('#')[0];
+            if (cfg) {
+                shareUrl += '#sync=' + btoa(JSON.stringify(cfg));
+            }
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            openToast(cfg ? '남친 전용 자동연결 주소가 복사되었어요! 카톡에 붙여넣기 하세요 💌' : '사이트 주소가 복사되었어요!');
+        };
+
+        // 데이터 저장 통합 함수
+        async function saveData() {
+            localStorage.setItem('ourWeddingLocalData', JSON.stringify(appData));
+            renderAll();
+            await saveToGithub();
+        }
+
+        // 초기화
+        window.resetAllData = async function() {
+            appData = JSON.parse(JSON.stringify(defaultData));
+            await saveData();
+            openToast('기본 샘플 데이터로 초기화되었습니다.', '🔄');
+        };
+// ... existing code ... -->
+        // ==================== 앱 시작 ====================
+        renderAll();
+        initGithubSync();
+    </script>
+</body>
+</html>
