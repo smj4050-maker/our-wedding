@@ -963,8 +963,31 @@
         }
 
         // ================= 2-1. GitHub 실시간 동기화 & 저장 함수 =================
-        let syncConfig = JSON.parse(localStorage.getItem('sweetHomeSyncConfig')) || null;
+        function loadSyncConfig() {
+            try {
+                const raw = localStorage.getItem('sweetHomeSyncConfig');
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            try {
+                if (window.name && window.name.includes('||SYNC:')) {
+                    const part = window.name.split('||SYNC:')[1];
+                    if (part) return JSON.parse(part);
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function persistSyncConfig(cfg) {
+            try {
+                if (cfg) localStorage.setItem('sweetHomeSyncConfig', JSON.stringify(cfg));
+                else localStorage.removeItem('sweetHomeSyncConfig');
+            } catch (e) {}
+            persistLocalBackup();
+        }
+
+        let syncConfig = loadSyncConfig();
         let syncTimer = null;
+        let isInitialPullDone = false;
 
         function checkUrlSyncParam() {
             try {
@@ -974,7 +997,7 @@
                     const decoded = JSON.parse(decodeURIComponent(escape(atob(syncParam))));
                     if (decoded && decoded.owner && decoded.repo && decoded.token) {
                         syncConfig = decoded;
-                        localStorage.setItem('sweetHomeSyncConfig', JSON.stringify(syncConfig));
+                        persistSyncConfig(syncConfig);
                         window.history.replaceState({}, document.title, window.location.pathname);
                         showToast('공유 링크로 GitHub 실시간 동기화가 연결되었어요! 💖', '🔗');
                     }
@@ -1014,35 +1037,47 @@
             const token = document.getElementById('sync-token').value.trim();
 
             syncConfig = { owner, repo, token };
-            localStorage.setItem('sweetHomeSyncConfig', JSON.stringify(syncConfig));
+            persistSyncConfig(syncConfig);
             updateSyncStatusBadge();
             toggleModal('sync-modal');
-            await pushDataToGitHub();
+
+            // 연결 직후 기존 GitHub 파일이 있으면 먼저 불러오고, 없으면 현재 데이터를 업로드
+            const pulled = await pullDataFromGitHub(true);
+            if (!pulled) {
+                const pushed = await pushDataToGitHub(true);
+                if (pushed) {
+                    showToast('GitHub에 새 동기화 파일이 생성·연결되었어요! 🎉', '🔗');
+                }
+            } else {
+                showToast('기존에 저장된 두 분의 데이터를 불러왔어요! 💖', '🎉');
+            }
+            isInitialPullDone = true;
             startSyncPolling();
-            showToast('GitHub 실시간 동기화가 연결되었습니다! 🎉', '🔗');
         }
 
         function disconnectSync() {
             syncConfig = null;
-            localStorage.removeItem('sweetHomeSyncConfig');
+            persistSyncConfig(null);
             if (syncTimer) clearInterval(syncTimer);
             updateSyncStatusBadge();
             toggleModal('sync-modal');
             showToast('동기화가 해제되었습니다.', '🔌');
         }
 
-        async function pushDataToGitHub() {
-            if (!syncConfig || !syncConfig.token) return;
+        async function pushDataToGitHub(showErrorToast = false) {
+            if (!syncConfig || !syncConfig.token) return false;
             try {
                 const { owner, repo, token } = syncConfig;
                 const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/wedding-data.json`;
+                const authHeader = token.startsWith('github_pat_') ? `Bearer ${token}` : `token ${token}`;
                 let sha = null;
 
-                const getRes = await fetch(apiUrl, {
+                const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, {
                     headers: {
-                        'Authorization': `token ${token}`,
+                        'Authorization': authHeader,
                         'Accept': 'application/vnd.github.v3+json'
-                    }
+                    },
+                    cache: 'no-store'
                 });
                 if (getRes.ok) {
                     const fileInfo = await getRes.json();
@@ -1052,10 +1087,10 @@
                 const jsonStr = JSON.stringify(appData, null, 2);
                 const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
 
-                await fetch(apiUrl, {
+                const putRes = await fetch(apiUrl, {
                     method: 'PUT',
                     headers: {
-                        'Authorization': `token ${token}`,
+                        'Authorization': authHeader,
                         'Accept': 'application/vnd.github.v3+json',
                         'Content-Type': 'application/json'
                     },
@@ -1065,19 +1100,34 @@
                         ...(sha ? { sha } : {})
                     })
                 });
+
+                if (!putRes.ok) {
+                    const errJson = await putRes.json().catch(() => ({}));
+                    if (showErrorToast) {
+                        showToast(`GitHub 저장 실패 (${putRes.status}): 토큰 권한(repo)이나 저장소 이름을 확인해 주세요!`, '⚠️');
+                    }
+                    console.error('GitHub push failed:', putRes.status, errJson);
+                    return false;
+                }
+                return true;
             } catch (err) {
+                if (showErrorToast) {
+                    showToast('GitHub 통신 오류가 발생했어요. 인터넷 연결을 확인해 주세요!', '⚠️');
+                }
                 console.error('GitHub push error:', err);
+                return false;
             }
         }
 
-        async function pullDataFromGitHub() {
-            if (!syncConfig || !syncConfig.token) return;
+        async function pullDataFromGitHub(showErrorToast = false) {
+            if (!syncConfig || !syncConfig.token) return false;
             try {
                 const { owner, repo, token } = syncConfig;
                 const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/wedding-data.json?t=${Date.now()}`;
+                const authHeader = token.startsWith('github_pat_') ? `Bearer ${token}` : `token ${token}`;
                 const res = await fetch(apiUrl, {
                     headers: {
-                        'Authorization': `token ${token}`,
+                        'Authorization': authHeader,
                         'Accept': 'application/vnd.github.v3+json'
                     },
                     cache: 'no-store'
@@ -1086,15 +1136,21 @@
                     const data = await res.json();
                     const cleanBase64 = (data.content || '').replace(/\s/g, '');
                     const decoded = JSON.parse(decodeURIComponent(escape(atob(cleanBase64))));
-                    if (decoded && JSON.stringify(decoded) !== JSON.stringify(appData)) {
-                        appData = decoded;
-                        persistLocalBackup();
-                        renderAll();
+                    if (decoded && typeof decoded === 'object') {
+                        if (JSON.stringify(decoded) !== JSON.stringify(appData)) {
+                            appData = decoded;
+                            persistLocalBackup();
+                            renderAll();
+                        }
+                        return true;
                     }
+                } else if (res.status !== 404 && showErrorToast) {
+                    showToast(`GitHub 연결 오류 (${res.status}): 토큰 또는 아이디/저장소명을 확인해 주세요!`, '⚠️');
                 }
             } catch (err) {
                 console.error('GitHub pull error:', err);
             }
+            return false;
         }
 
         function persistLocalBackup() {
@@ -1104,15 +1160,19 @@
                 localStorage.setItem('sweetHomeWeddingData', serialized);
             } catch (e) {}
             try {
-                window.name = 'SHW_DATA:' + serialized;
+                const syncPart = syncConfig ? `||SYNC:${JSON.stringify(syncConfig)}` : '';
+                window.name = 'SHW_DATA:' + serialized + syncPart;
             } catch (e) {}
         }
 
-        function startSyncPolling() {
+        async function startSyncPolling() {
             if (syncTimer) clearInterval(syncTimer);
             if (syncConfig && syncConfig.token) {
-                pullDataFromGitHub();
+                await pullDataFromGitHub();
+                isInitialPullDone = true;
                 syncTimer = setInterval(pullDataFromGitHub, 10000);
+            } else {
+                isInitialPullDone = true;
             }
         }
 
@@ -1134,7 +1194,7 @@
         function saveData() {
             persistLocalBackup();
             renderAll();
-            pushDataToGitHub();
+            pushDataToGitHub(true);
         }
 
         // ================= 2-2. 핵심 디데이(D-DAY) 관리 함수 =================
@@ -2339,18 +2399,6 @@
                             </div>
                             <div class="w-full bg-pink-100 h-3 rounded-full overflow-hidden">
                                 <div class="${s.done ? 'bg-gray-400' : 'bg-gradient-to-r from-pink-400 to-rose-500'} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-                            </div>
-                        </div>
-
-                        ${bankBadgeHtml}
-
-                        <div>
-                            <div class="flex justify-between text-[11px] sm:text-xs font-bold mb-1">
-                                <span class="text-rose-500">${formatMoney(s.current)}</span>
-                                <span class="text-gray-400">목표 ${formatMoney(s.target)} (${pct}%)</span>
-                            </div>
-                            <div class="w-full bg-pink-100 h-3 rounded-full overflow-hidden">
-                                <div class="bg-gradient-to-r from-pink-400 to-rose-500 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                             </div>
                         </div>
 
