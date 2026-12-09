@@ -157,7 +157,7 @@
       "category": "생활가전",
       "name": "LG 트롬 오브제 워시타워 (세탁기25kg + 건조기21kg)",
       "amount": 260,
-      "bought": true
+      "bought": false
     },
     {
       "id": 303,
@@ -171,13 +171,6 @@
       "category": "거실/계절",
       "name": "무풍 2in1 시스템/스탠드 에어컨 + 공기청정기",
       "amount": 250,
-      "bought": false
-    },
-    {
-      "id": 305,
-      "category": "주방가전",
-      "name": "빌트인 14인용 식기세척기 + 로보락 로봇청소기",
-      "amount": 220,
       "bought": false
     },
     {
