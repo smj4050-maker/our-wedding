@@ -392,6 +392,14 @@
       "amount": 60,
       "memo": "",
       "done": false
+    },
+    {
+      "id": 1796798193891,
+      "category": "투어/액티비티",
+      "name": "스노쿨링",
+      "amount": 10,
+      "memo": "",
+      "done": false
     }
   ]
 }
