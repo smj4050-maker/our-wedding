@@ -43,6 +43,16 @@
       "target": 1000,
       "date": "2028-11-18",
       "done": false
+    },
+    {
+      "id": 1796780596260,
+      "title": "인테리어 비용 통장",
+      "bank": "",
+      "account": "",
+      "current": 0,
+      "target": 2500,
+      "date": "2027-07-31",
+      "done": false
     }
   ],
   "houseItems": [
