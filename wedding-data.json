@@ -416,6 +416,14 @@
       "amount": 12,
       "memo": "",
       "done": false
+    },
+    {
+      "id": 1796798373625,
+      "category": "필수준비물",
+      "name": "이심",
+      "amount": 10,
+      "memo": "",
+      "done": false
     }
   ]
 }
