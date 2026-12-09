@@ -153,15 +153,6 @@
       "years": 30,
       "method": "equal_pi",
       "note": "생애최초 우대금리 0.2%p + 청약저축 우대 적용"
-    },
-    {
-      "id": 502,
-      "name": "시중은행 보금자리 추가 주담대",
-      "principal": 10000,
-      "rate": 3.95,
-      "years": 30,
-      "method": "equal_p",
-      "note": "중도상환수수료 3년 후 면제, 여유자금 생기면 원금 상환"
     }
   ],
   "appliances": [
