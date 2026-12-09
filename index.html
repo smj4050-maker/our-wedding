@@ -2344,17 +2344,17 @@
             document.getElementById('house-total-badge').innerText = formatMoney(houseTotal);
             document.getElementById('appliance-total-badge').innerText = formatMoney(applianceTotal);
             document.getElementById('wedding-total-badge').innerText = formatMoney(weddingTotal);
-            document.getElementById('honeymoon-total-badge').innerText = formatMoney(honeymoonTotal);
-
-            // 도넛 차트 업데이트
-            updateChart(houseTotal, applianceTotal, weddingTotal, honeymoonTotal);
-
-            // 점선 타임라인 그래프 렌더링
-            renderTimeline();
-
-            // 2. 저축 통장 카드 렌더링
+            // 2. 저축 통장 카드 렌더링 (디데이 짧은 순 자동 정렬, 완료된 항목은 뒤로 배치)
             const savingsGrid = document.getElementById('savings-grid');
-            savingsGrid.innerHTML = appData.savings.map(s => {
+            const sortedSavings = [...appData.savings].sort((a, b) => {
+                if (Boolean(a.done) !== Boolean(b.done)) {
+                    return a.done ? 1 : -1;
+                }
+                const dateA = a.date || '9999-12-31';
+                const dateB = b.date || '9999-12-31';
+                return dateA.localeCompare(dateB);
+            });
+            savingsGrid.innerHTML = sortedSavings.map(s => {
                 const pct = s.target > 0 ? Math.min(100, Math.round((s.current / s.target) * 100)) : 0;
                 const ddayInfo = calculateDday(s.date);
                 const bankBadgeHtml = (s.bank || s.account) ? `
