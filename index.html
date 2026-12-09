@@ -98,8 +98,8 @@
                     <i class="fa-solid fa-link"></i> <span class="hidden sm:inline">주소 복사</span>
                 </button>
 
-                <button onclick="resetAllData()" class="text-[11px] sm:text-xs bg-white hover:bg-rose-50 text-gray-500 px-2 sm:px-2.5 py-1.5 rounded-xl border border-gray-200 transition">
-                    <i class="fa-solid fa-rotate-right"></i>
+                <button onclick="manualRefreshSync()" class="text-[11px] sm:text-xs bg-white hover:bg-rose-50 text-rose-500 px-2.5 sm:px-3 py-1.5 rounded-xl border border-pink-200 font-bold transition shadow-sm flex items-center gap-1" title="최신 데이터 불러오기">
+                    <i class="fa-solid fa-arrows-rotate"></i> <span class="hidden sm:inline">새로고침</span>
                 </button>
             </div>
         </div>
@@ -988,6 +988,7 @@
         let syncConfig = loadSyncConfig();
         let syncTimer = null;
         let isInitialPullDone = false;
+        let isSavingToGitHub = false;
 
         function checkUrlSyncParam() {
             try {
@@ -1066,6 +1067,7 @@
 
         async function pushDataToGitHub(showErrorToast = false) {
             if (!syncConfig || !syncConfig.token) return false;
+            isSavingToGitHub = true;
             try {
                 const { owner, repo, token } = syncConfig;
                 const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/wedding-data.json`;
@@ -1116,11 +1118,13 @@
                 }
                 console.error('GitHub push error:', err);
                 return false;
+            } finally {
+                isSavingToGitHub = false;
             }
         }
 
         async function pullDataFromGitHub(showErrorToast = false) {
-            if (!syncConfig || !syncConfig.token) return false;
+            if (!syncConfig || !syncConfig.token || isSavingToGitHub) return false;
             try {
                 const { owner, repo, token } = syncConfig;
                 const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/wedding-data.json?t=${Date.now()}`;
@@ -1136,7 +1140,7 @@
                     const data = await res.json();
                     const cleanBase64 = (data.content || '').replace(/\s/g, '');
                     const decoded = JSON.parse(decodeURIComponent(escape(atob(cleanBase64))));
-                    if (decoded && typeof decoded === 'object') {
+                    if (decoded && typeof decoded === 'object' && !isSavingToGitHub) {
                         if (JSON.stringify(decoded) !== JSON.stringify(appData)) {
                             appData = decoded;
                             persistLocalBackup();
@@ -1195,6 +1199,19 @@
             persistLocalBackup();
             renderAll();
             pushDataToGitHub(true);
+        }
+
+        async function manualRefreshSync() {
+            renderAll();
+            if (syncConfig && syncConfig.token) {
+                showToast('최신 데이터를 불러오는 중이에요...', '🔄');
+                const ok = await pullDataFromGitHub(true);
+                if (ok) {
+                    showToast('최신 데이터로 새로고침 완료! 💖', '✨');
+                }
+            } else {
+                showToast('화면이 새로고침되었어요! (상단 [동기화] 연결 시 둘이 실시간 공유됩니다)', '🔄');
+            }
         }
 
         // ================= 2-2. 핵심 디데이(D-DAY) 관리 함수 =================
@@ -2290,13 +2307,6 @@
             showToast('내용이 깔끔하게 수정되었어요! ✏️', '💖');
         }
 
-        // 전체 초기화
-        function resetAllData() {
-            appData = JSON.parse(JSON.stringify(defaultData));
-            saveData();
-            showToast('기본 예시 데이터로 초기화되었습니다! 🔄', '🌱');
-        }
-
         // ================= 9. 전체 화면 렌더링 & 차트 업데이트 =================
         function renderAll() {
             // 0. 핵심 디데이(결혼식 / 내 집 마련) 렌더링
@@ -2344,6 +2354,11 @@
             document.getElementById('house-total-badge').innerText = formatMoney(houseTotal);
             document.getElementById('appliance-total-badge').innerText = formatMoney(applianceTotal);
             document.getElementById('wedding-total-badge').innerText = formatMoney(weddingTotal);
+            const honeymoonBadgeEl = document.getElementById('honeymoon-total-badge');
+            if (honeymoonBadgeEl) {
+                honeymoonBadgeEl.innerText = formatMoney(honeymoonTotal);
+            }
+
             // 2. 저축 통장 카드 렌더링 (디데이 짧은 순 자동 정렬, 완료된 항목은 뒤로 배치)
             const savingsGrid = document.getElementById('savings-grid');
             const sortedSavings = [...appData.savings].sort((a, b) => {
@@ -2676,6 +2691,10 @@
                     </div>
                 </div>
             `).join('');
+
+            // 9. 타임라인 & 도넛 차트 즉시 반영
+            renderTimeline();
+            updateChart(houseTotal, applianceTotal, weddingTotal, honeymoonTotal);
         }
 
         // 웨딩홀 견적 비교 막대 그래프 (최고가 강조)
