@@ -408,6 +408,14 @@
       "amount": 10,
       "memo": "",
       "done": false
+    },
+    {
+      "id": 1796798362659,
+      "category": "필수준비물",
+      "name": "발리 비자",
+      "amount": 12,
+      "memo": "",
+      "done": false
     }
   ]
 }
