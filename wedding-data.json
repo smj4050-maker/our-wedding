@@ -6,12 +6,12 @@
   "savings": [
     {
       "id": 1,
-      "title": "🏡 내 집 마련 종잣돈 통장",
+      "title": "🏡 내 집 마련 부대비용 통장",
       "bank": "카카오뱅크 모임통장",
       "account": "3333-01-9876543",
-      "current": 18500,
-      "target": 35000,
-      "date": "2027-05-01",
+      "current": 0,
+      "target": 500,
+      "date": "2027-05-31",
       "done": false
     },
     {
