@@ -178,10 +178,10 @@
                         </div>
                     </div>
 
-                    <!-- 카테고리별 미니 요약 뱃지 -->
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2.5 pt-1 sm:pt-2">
+                    <!-- 카테고리별 미니 요약 뱃지 (대출 제외, 집은 순수 현금 기준) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2.5 pt-1 sm:pt-2">
                         <div class="bg-sky-50 p-2 sm:p-2.5 rounded-2xl border border-sky-100 text-center">
-                            <div class="text-[10px] sm:text-xs text-sky-600 font-bold mb-0.5">🏠 집 구매/수리</div>
+                            <div class="text-[10px] sm:text-xs text-sky-600 font-bold mb-0.5">🏠 집 구매/수리 (내 현금)</div>
                             <div id="summary-house" class="font-cute text-xs sm:text-sm text-gray-800">0만원</div>
                         </div>
                         <div class="bg-amber-50 p-2 sm:p-2.5 rounded-2xl border border-amber-100 text-center">
@@ -195,10 +195,6 @@
                         <div class="bg-teal-50 p-2 sm:p-2.5 rounded-2xl border border-teal-100 text-center">
                             <div class="text-[10px] sm:text-xs text-teal-600 font-bold mb-0.5">✈️ 신혼여행</div>
                             <div id="summary-honeymoon" class="font-cute text-xs sm:text-sm text-teal-700">0만원</div>
-                        </div>
-                        <div class="col-span-2 sm:col-span-1 bg-indigo-50 p-2 sm:p-2.5 rounded-2xl border border-indigo-100 text-center">
-                            <div class="text-[10px] sm:text-xs text-indigo-600 font-bold mb-0.5">🏦 대출(월 상환)</div>
-                            <div id="summary-loan" class="font-cute text-xs sm:text-sm text-indigo-700">0만원</div>
                         </div>
                     </div>
                 </div>
@@ -2311,25 +2307,26 @@
         function renderAll() {
             // 0. 핵심 디데이(결혼식 / 내 집 마련) 렌더링
             renderCoreDdays();
-
-            // 1. 금액 합계 계산 (완료 체크된 저축 통장은 총액에서 제외)
+            // 1. 금액 합계 계산 (완료 체크된 저축 통장은 총액에서 제외, 집 비용에서 대출 원금 차감)
             const activeSavings = appData.savings.filter(s => !s.done);
             const totalSaved = activeSavings.reduce((sum, s) => sum + Number(s.current || 0), 0);
             const totalSavingTarget = activeSavings.reduce((sum, s) => sum + Number(s.target || 0), 0);
-            const houseTotal = appData.houseItems.reduce((sum, i) => sum + i.amount, 0);
+            const houseGrossTotal = appData.houseItems.reduce((sum, i) => sum + i.amount, 0);
             const applianceTotal = appData.appliances.reduce((sum, i) => sum + i.amount, 0);
             const weddingTotal = appData.weddingItems.reduce((sum, i) => sum + i.amount, 0);
             const honeymoonTotal = appData.honeymoonItems.reduce((sum, i) => sum + i.amount, 0);
             const totalLoanPrincipal = appData.loans.reduce((sum, l) => sum + Number(l.principal || 0), 0);
             const totalLoanMonthly = appData.loans.reduce((sum, l) => sum + calculateLoanDetails(l).monthlyTotal, 0);
 
-            const totalNeeded = houseTotal + applianceTotal + weddingTotal + honeymoonTotal;
+            // 대출 원금을 뺀 실제 필요 현금(자기자본) 계산
+            const houseRequiredCash = Math.max(0, houseGrossTotal - totalLoanPrincipal);
+            const totalNeeded = houseRequiredCash + applianceTotal + weddingTotal + honeymoonTotal;
             const remainingAmount = Math.max(0, totalNeeded - totalSaved);
 
             const achievedPercent = totalNeeded > 0 ? Math.min(100, Math.round((totalSaved / totalNeeded) * 100)) : 0;
             const remainingPercent = Math.max(0, 100 - achievedPercent);
 
-            // 상단 대시보드 수치 반영
+            // 상단 대시보드 수치 반영 (대출 표시 없이 순수 필요 현금만 깔끔하게 출력)
             document.getElementById('total-percent-badge').innerText = `${achievedPercent}%`;
             document.getElementById('remaining-percent-text').innerText = remainingPercent > 0
                 ? `목표 기준 도달까지 ${remainingPercent}% 남았어요! 화이팅 💪`
@@ -2345,13 +2342,12 @@
             }
 
             // 카테고리 요약 & 각 탭 총계 반영
-            document.getElementById('summary-house').innerText = formatMoney(houseTotal);
+            document.getElementById('summary-house').innerText = formatMoney(houseRequiredCash);
             document.getElementById('summary-appliance').innerText = formatMoney(applianceTotal);
             document.getElementById('summary-wedding').innerText = formatMoney(weddingTotal);
             document.getElementById('summary-honeymoon').innerText = formatMoney(honeymoonTotal);
-            document.getElementById('summary-loan').innerText = `${formatMoney(totalLoanPrincipal)} (${Math.round(totalLoanMonthly)}만/월)`;
 
-            document.getElementById('house-total-badge').innerText = formatMoney(houseTotal);
+            document.getElementById('house-total-badge').innerText = `${formatMoney(houseGrossTotal)} (내 현금 ${formatMoney(houseRequiredCash)})`;
             document.getElementById('appliance-total-badge').innerText = formatMoney(applianceTotal);
             document.getElementById('wedding-total-badge').innerText = formatMoney(weddingTotal);
             const honeymoonBadgeEl = document.getElementById('honeymoon-total-badge');
@@ -2362,9 +2358,7 @@
             // 2. 저축 통장 카드 렌더링 (디데이 짧은 순 자동 정렬, 완료된 항목은 뒤로 배치)
             const savingsGrid = document.getElementById('savings-grid');
             const sortedSavings = [...appData.savings].sort((a, b) => {
-                if (Boolean(a.done) !== Boolean(b.done)) {
-                    return a.done ? 1 : -1;
-                }
+                if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
                 const dateA = a.date || '9999-12-31';
                 const dateB = b.date || '9999-12-31';
                 return dateA.localeCompare(dateB);
@@ -2692,9 +2686,9 @@
                 </div>
             `).join('');
 
-            // 9. 타임라인 & 도넛 차트 즉시 반영
+            // 9. 타임라인 & 도넛 차트 즉시 반영 (집은 순수 필요 현금 기준)
             renderTimeline();
-            updateChart(houseTotal, applianceTotal, weddingTotal, honeymoonTotal);
+            updateChart(houseRequiredCash, applianceTotal, weddingTotal, honeymoonTotal);
         }
 
         // 웨딩홀 견적 비교 막대 그래프 (최고가 강조)
