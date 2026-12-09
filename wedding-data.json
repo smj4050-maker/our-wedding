@@ -239,14 +239,14 @@
       "category": "웨딩홀/식대",
       "name": "아펠가모 반포 대관료 + 보증인원 200명 식대",
       "amount": 1910,
-      "done": true
+      "done": false
     },
     {
       "id": 402,
       "category": "스드메",
       "name": "스드메 패키지 (인물중심 스튜디오 + 본식 드레스 2벌)",
       "amount": 380,
-      "done": true
+      "done": false
     },
     {
       "id": 403,
