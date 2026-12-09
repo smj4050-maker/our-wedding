@@ -132,12 +132,39 @@
                     <h2 class="font-cute text-xl sm:text-3xl text-gray-800 leading-snug">
                         목표까지 <span id="total-remaining-pct" class="text-rose-500 text-2xl sm:text-4xl">0%</span> 남았어요!<br class="sm:hidden"> 조금만 더 힘내자! 💪
                     </h2>
+
+                    <!-- 핵심 디데이(결혼식 & 내 집 마련) 한눈에 보기 & 바로 수정 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <!-- 결혼식 디데이 -->
+                        <div class="bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-sm">💒</span>
+                                    <span class="text-xs font-bold text-rose-700">결혼식 D-DAY</span>
+                                </div>
+                                <div id="top-wedding-dday" class="font-cute text-base sm:text-lg text-rose-600 mt-0.5 truncate">날짜를 선택해주세요</div>
+                            </div>
+                            <input type="date" id="top-wedding-date" onchange="updateTopDday('wedding', this.value)" class="bg-white border border-rose-200 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs font-bold text-gray-700 focus:outline-none focus:border-rose-400 shrink-0" title="결혼식 날짜 설정">
+                        </div>
+
+                        <!-- 내 집 마련 디데이 -->
+                        <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border border-sky-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-sm">🏡</span>
+                                    <span class="text-xs font-bold text-sky-700">내 집 마련(입주) D-DAY</span>
+                                </div>
+                                <div id="top-house-dday" class="font-cute text-base sm:text-lg text-sky-600 mt-0.5 truncate">날짜를 선택해주세요</div>
+                            </div>
+                            <input type="date" id="top-house-date" onchange="updateTopDday('house', this.value)" class="bg-white border border-sky-200 rounded-xl px-2 py-1.5 text-[11px] sm:text-xs font-bold text-gray-700 focus:outline-none focus:border-sky-400 shrink-0" title="내 집 마련 목표 날짜 설정">
+                        </div>
+                    </div>
                     
                     <!-- 프로그레스 바 -->
                     <div class="space-y-1.5 sm:space-y-2">
                         <div class="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-bold">
-                            <span class="text-emerald-600">모은 돈: <span id="total-saved-display">0</span>만원</span>
-                            <span class="text-rose-500">총 예산: <span id="total-needed-display">0</span>만원</span>
+                            <span class="text-emerald-600">모은 돈: <span id="total-saved-display">0만원</span></span>
+                            <span class="text-rose-500">총 예산: <span id="total-needed-display">0만원</span></span>
                         </div>
                         <div class="w-full h-6 sm:h-7 bg-rose-50 rounded-full p-1 border border-rose-200 relative overflow-hidden">
                             <div id="total-progress-bar" class="progress-bar-fill h-full bg-gradient-to-r from-rose-400 via-pink-400 to-orange-400 rounded-full flex items-center justify-end pr-2 text-white text-[10px] sm:text-xs font-bold whitespace-nowrap" style="width: 0%">
@@ -150,18 +177,22 @@
                     </div>
 
                     <!-- 카테고리별 미니 요약 뱃지 -->
-                    <div class="grid grid-cols-3 gap-1.5 sm:gap-4 pt-1 sm:pt-2">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-3 pt-1 sm:pt-2">
                         <div class="bg-sky-50 p-2 sm:p-3 rounded-2xl border border-sky-100 text-center">
                             <div class="text-[10px] sm:text-xs text-sky-600 font-bold mb-0.5 sm:mb-1">🏠 집 구매/수리</div>
-                            <div id="summary-house" class="font-cute text-xs sm:text-lg text-gray-800">0만원</div>
+                            <div id="summary-house" class="font-cute text-xs sm:text-base text-gray-800">0만원</div>
                         </div>
                         <div class="bg-amber-50 p-2 sm:p-3 rounded-2xl border border-amber-100 text-center">
                             <div class="text-[10px] sm:text-xs text-amber-600 font-bold mb-0.5 sm:mb-1">📺 가전/혼수</div>
-                            <div id="summary-appliance" class="font-cute text-xs sm:text-lg text-gray-800">0만원</div>
+                            <div id="summary-appliance" class="font-cute text-xs sm:text-base text-gray-800">0만원</div>
                         </div>
                         <div class="bg-purple-50 p-2 sm:p-3 rounded-2xl border border-purple-100 text-center">
                             <div class="text-[10px] sm:text-xs text-purple-600 font-bold mb-0.5 sm:mb-1">💒 결혼식/스냅</div>
-                            <div id="summary-wedding" class="font-cute text-xs sm:text-lg text-gray-800">0만원</div>
+                            <div id="summary-wedding" class="font-cute text-xs sm:text-base text-gray-800">0만원</div>
+                        </div>
+                        <div class="bg-indigo-50 p-2 sm:p-3 rounded-2xl border border-indigo-100 text-center">
+                            <div class="text-[10px] sm:text-xs text-indigo-600 font-bold mb-0.5 sm:mb-1">🏦 총 대출(월 상환)</div>
+                            <div id="summary-loan" class="font-cute text-xs sm:text-base text-indigo-700">0만원</div>
                         </div>
                     </div>
                 </div>
@@ -198,6 +229,7 @@
         <div class="bg-white p-1.5 sm:p-2 rounded-2xl shadow-sm border border-rose-100 flex flex-wrap gap-1.5 sm:gap-2 justify-center sm:justify-start">
             <button onclick="switchTab('all')" id="tab-all" class="tab-btn bg-rose-500 text-white font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">👀 전체보기</button>
             <button onclick="switchTab('house')" id="tab-house" class="tab-btn bg-gray-100 text-gray-600 hover:bg-sky-50 font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">🏠 집/세금/수리</button>
+            <button onclick="switchTab('loan')" id="tab-loan" class="tab-btn bg-gray-100 text-gray-600 hover:bg-indigo-50 font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">🏦 대출/이자계산</button>
             <button onclick="switchTab('wishlist')" id="tab-wishlist" class="tab-btn bg-gray-100 text-gray-600 hover:bg-teal-50 font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">📍 찜한 매물</button>
             <button onclick="switchTab('appliance')" id="tab-appliance" class="tab-btn bg-gray-100 text-gray-600 hover:bg-amber-50 font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">📺 가전/가구</button>
             <button onclick="switchTab('wedding')" id="tab-wedding" class="tab-btn bg-gray-100 text-gray-600 hover:bg-purple-50 font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition">💒 결혼식/스냅</button>
@@ -235,6 +267,70 @@
 
             <!-- 리스트 -->
             <div id="house-list" class="space-y-2">
+                <!-- 동적 렌더링 -->
+            </div>
+        </section>
+
+        <!-- 3-2. 대출 계획 & 원금/이자 월 상환액 계산기 -->
+        <section id="sec-loan" class="tab-section bg-white rounded-3xl p-4 sm:p-6 border-2 border-indigo-200 shadow-sm space-y-4 sm:space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-100 pb-3 sm:pb-4">
+                <div>
+                    <span class="bg-indigo-100 text-indigo-700 text-[11px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-full">원금 & 이자 자동계산 🧮</span>
+                    <h2 class="font-cute text-lg sm:text-2xl text-gray-800 mt-1">🏦 우리 부부 대출 & 상환 계산기</h2>
+                    <p class="text-[11px] sm:text-xs text-gray-500">대출 원금, 금리(%), 상환기간을 입력하면 매달 내야 할 <b>원금</b>과 <b>이자</b>가 자동 계산돼요!</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 ml-auto sm:ml-0">
+                    <div class="text-right bg-indigo-50 px-3 py-1.5 rounded-2xl border border-indigo-200">
+                        <span class="text-[10px] sm:text-[11px] text-indigo-600 font-bold block">총 대출 원금</span>
+                        <span id="loan-total-principal" class="font-cute text-base sm:text-xl text-indigo-800">0만원</span>
+                    </div>
+                    <div class="text-right bg-rose-50 px-3 py-1.5 rounded-2xl border border-rose-200">
+                        <span class="text-[10px] sm:text-[11px] text-rose-600 font-bold block">월 총 상환액 (원금+이자)</span>
+                        <span id="loan-total-monthly" class="font-cute text-base sm:text-xl text-rose-600">0만원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 전체 대출 월 원금 vs 월 이자 한눈에 보기 요약 바 -->
+            <div class="bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 p-3.5 sm:p-4 rounded-2xl border border-indigo-100 space-y-2">
+                <div class="flex flex-wrap justify-between items-center gap-2 text-xs sm:text-sm font-bold">
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        <span class="text-indigo-800">매월 원금 상환: <strong id="loan-monthly-principal-sum">0만원</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                        <span class="text-rose-700">매월 이자 납부: <strong id="loan-monthly-interest-sum">0만원</strong></span>
+                    </div>
+                    <div class="text-[11px] sm:text-xs text-gray-500">
+                        만기까지 총 예상 이자: <strong id="loan-total-interest-sum" class="text-gray-700">0만원</strong>
+                    </div>
+                </div>
+                <!-- 원금 vs 이자 비율 시각 바 -->
+                <div class="w-full h-3.5 bg-white rounded-full overflow-hidden flex border border-indigo-200">
+                    <div id="loan-principal-ratio-bar" class="bg-indigo-500 h-full transition-all duration-500" style="width: 50%" title="원금 비중"></div>
+                    <div id="loan-interest-ratio-bar" class="bg-rose-400 h-full transition-all duration-500" style="width: 50%" title="이자 비중"></div>
+                </div>
+            </div>
+
+            <!-- 대출 추가 폼 -->
+            <form onsubmit="addLoanItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-indigo-50/50 p-3 rounded-2xl border border-indigo-100">
+                <input type="text" id="loan-name" placeholder="대출명 (예: 신혼부부 디딤돌대출, 신용대출)" required class="sm:col-span-3 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-400">
+                <input type="number" id="loan-principal" placeholder="대출금 (만원)" required min="1" class="sm:col-span-2 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-400">
+                <input type="number" id="loan-rate" placeholder="연 금리 (%)" required min="0" step="0.01" class="sm:col-span-2 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-400">
+                <input type="number" id="loan-years" placeholder="기간 (년)" required min="1" max="50" value="30" class="sm:col-span-2 bg-white border border-indigo-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-400">
+                <select id="loan-method" class="sm:col-span-2 bg-white border border-indigo-200 rounded-xl px-2.5 py-2 text-sm focus:outline-none focus:border-indigo-400">
+                    <option value="equal-pi">원리금균등</option>
+                    <option value="equal-p">원금균등</option>
+                    <option value="bullet">만기일시(이자만)</option>
+                </select>
+                <button type="submit" class="sm:col-span-1 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl py-2 text-sm transition">
+                    +추가
+                </button>
+            </form>
+
+            <!-- 대출 카드 리스트 -->
+            <div id="loan-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <!-- 동적 렌더링 -->
             </div>
         </section>
@@ -302,6 +398,63 @@
                 </div>
             </div>
 
+            <!-- 웨딩홀 투어 & 가격 비교 섹션 (신규 추가) -->
+            <div class="bg-gradient-to-br from-purple-50 to-pink-50/60 p-4 rounded-2xl border border-purple-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-cute text-base sm:text-lg text-purple-800 flex items-center gap-1.5">
+                            🏛️ 웨딩홀 투어 & 견적 한눈에 비교하기
+                        </h3>
+                        <p class="text-[11px] sm:text-xs text-purple-600/80">대관료 + (식대 × 보증인원)이 자동 계산되어 그래프와 표로 한눈에 비교할 수 있어요!</p>
+                    </div>
+                    <button onclick="openVenueModal()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs px-3.5 py-2 rounded-full shadow-sm transition flex items-center gap-1">
+                        <i class="fa-solid fa-plus"></i> 비교할 웨딩홀 추가
+                    </button>
+                </div>
+
+                <!-- 웨딩홀 견적 비교 그래프 & 한눈에 보는 요약표 -->
+                <div id="venue-visual-summary" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                    <!-- 왼쪽: 금액 비교 그래프 (높은 곳 강조) -->
+                    <div class="lg:col-span-5 bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-1 mb-2">
+                            <span class="font-cute text-xs sm:text-sm text-purple-800">📊 홀별 총 견적 비교 그래프</span>
+                            <span id="venue-highest-badge" class="bg-rose-100 text-rose-600 text-[10px] font-bold px-2 py-0.5 rounded-full">최고가 강조</span>
+                        </div>
+                        <div class="relative w-full h-44 sm:h-48">
+                            <canvas id="venueChart"></canvas>
+                        </div>
+                        <p class="text-[10px] text-gray-400 text-right mt-1">* 가장 비용이 높은 홀은 <span class="text-rose-500 font-bold">진한 핑크/레드</span>로 강조됩니다</p>
+                    </div>
+
+                    <!-- 오른쪽: 한눈에 보는 항목별 비교표 -->
+                    <div class="lg:col-span-7 bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs overflow-x-auto">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-cute text-xs sm:text-sm text-purple-800">📋 한눈에 보는 웨딩홀 비교표</span>
+                            <span class="text-[10px] text-gray-400">가로로 스크롤 가능</span>
+                        </div>
+                        <table class="w-full text-left border-collapse text-[11px] sm:text-xs min-w-[460px]">
+                            <thead>
+                                <tr class="bg-purple-50 text-purple-800 border-b border-purple-100">
+                                    <th class="py-2 px-2.5 rounded-tl-lg font-bold">웨딩홀명</th>
+                                    <th class="py-2 px-2 font-bold text-right">대관료</th>
+                                    <th class="py-2 px-2 font-bold text-right">식대(인원)</th>
+                                    <th class="py-2 px-2 font-bold text-right">총 예상견적</th>
+                                    <th class="py-2 px-2.5 rounded-tr-lg font-bold">주요 혜택</th>
+                                </tr>
+                            </thead>
+                            <tbody id="venue-compare-table-body" class="divide-y divide-purple-50">
+                                <!-- 동적 렌더링 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 웨딩홀 비교 카드 그리드 -->
+                <div id="venue-compare-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- 동적 렌더링 -->
+                </div>
+            </div>
+
             <!-- 웨딩 기본 정보 카드 (장소, 날짜, 컨셉 메모) -->
             <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-100 grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
@@ -355,6 +508,16 @@
                 <div>
                     <label class="block text-xs font-bold text-gray-600 mb-1">목표 이름</label>
                     <input type="text" id="goal-title" required placeholder="예: 내 집 마련 종잣돈, 신혼여행 자금" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">은행명</label>
+                        <input type="text" id="goal-bank" placeholder="예: 카카오뱅크, 토스뱅크" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">계좌번호</label>
+                        <input type="text" id="goal-account" placeholder="예: 3333-01-1234567" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
@@ -455,14 +618,84 @@
         </div>
     </div>
 
+    <!-- 4. 웨딩홀 견적 비교 추가/수정 모달 -->
+    <div id="venue-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-purple-200 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 id="venue-modal-title" class="font-cute text-xl text-purple-600">🏛️ 비교할 웨딩홀 견적 등록</h3>
+                <button onclick="toggleModal('venue-modal')" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <form onsubmit="saveVenueCompare(event)" class="space-y-3">
+                <input type="hidden" id="venue-edit-id" value="">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">웨딩홀 이름</label>
+                        <input type="text" id="v-name" required placeholder="예: 더채플앳청담" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">홀 타입 / 예식 시간</label>
+                        <input type="text" id="v-type" required placeholder="예: 단독홀 · 90분 · 밝은홀" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">대관료 (만원)</label>
+                        <input type="number" id="v-rental" required min="0" placeholder="예: 550" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">1인 식대 (만원)</label>
+                        <input type="number" id="v-meal" required min="0" step="0.1" placeholder="예: 7.5" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">보증인원 (명)</label>
+                        <input type="number" id="v-guests" required min="1" placeholder="예: 200" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">할 수 있는 것 / 포함 혜택 (생화, 본식스냅, 연주 등)</label>
+                    <input type="text" id="v-perks" placeholder="예: 생화장식 포함, 4중주 연주, 혼주 메이크업, 플라워샤워" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">장단점 & 투어 후기 메모</label>
+                    <input type="text" id="v-note" placeholder="예: 밥이 엄청 맛있고 역 바로 앞, 주차 약간 혼잡" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="toggleModal('venue-modal')" class="w-1/3 bg-gray-100 text-gray-600 font-bold py-2.5 rounded-xl text-sm">취소</button>
+                    <button type="submit" class="w-2/3 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 rounded-xl text-sm">견적 저장하기!</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. 공통 항목 수정 모달 (저축통장, 집비용, 매물, 가전, 결혼식항목) -->
+    <div id="universal-edit-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-rose-200 shadow-xl space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 id="edit-modal-title" class="font-cute text-xl text-rose-500">✏️ 내용 수정하기</h3>
+                <button onclick="toggleModal('universal-edit-modal')" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <form onsubmit="submitUniversalEdit(event)" class="space-y-3">
+                <input type="hidden" id="edit-type">
+                <input type="hidden" id="edit-id">
+                <div id="edit-fields-container" class="space-y-3">
+                    <!-- 동적 입력칸 -->
+                </div>
+                <div class="pt-2 flex gap-2">
+                    <button type="button" onclick="toggleModal('universal-edit-modal')" class="w-1/3 bg-gray-100 text-gray-600 font-bold py-2.5 rounded-xl text-sm">취소</button>
+                    <button type="submit" class="w-2/3 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl text-sm">수정 완료!</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- 자바스크립트 로직 -->
     <script>
         // 기본 초기 샘플 데이터 (풍성한 신혼 & 내 집 마련 실전 예시)
         const defaultData = {
             savingsGoals: [
-                { id: 1, title: "🏡 내 집 마련 종잣돈 통장", current: 9500, target: 16000, date: "2027-05-01" },
-                { id: 2, title: "💍 결혼식 & 본식 스냅 통장", current: 1850, target: 3000, date: "2026-11-14" },
-                { id: 3, title: "📺 가전·가구 & 인테리어 통장", current: 1200, target: 2500, date: "2027-03-01" }
+                { id: 1, title: "🏡 내 집 마련 종잣돈 통장", bank: "카카오뱅크 모임통장", account: "3333-01-2345678", current: 9500, target: 16000, date: "2027-05-01" },
+                { id: 2, title: "💍 결혼식 & 본식 스냅 통장", bank: "토스뱅크 커플통장", account: "1000-1234-5678", current: 1850, target: 3000, date: "2026-11-14" },
+                { id: 3, title: "📺 가전·가구 & 인테리어 통장", bank: "국민은행 청약/적금", account: "123401-04-567890", current: 1200, target: 2500, date: "2027-03-01" }
             ],
             houseItems: [
                 { id: 101, category: "매매/중도금", name: "아파트 계약금 (10% - 6.5억 기준)", amount: 6500, paid: true },
@@ -513,13 +746,69 @@
                 { id: 306, name: "시몬스 라지킹(LK) 침대 세트", brand: "프레임 + 매트리스 풀세트", amount: 380, purchased: false },
                 { id: 307, name: "패브릭 모듈 소파 & 세라믹 식탁", brand: "4인용 아쿠아클린 + 6인 식탁", amount: 320, purchased: false }
             ],
+            venueComparisons: [
+                {
+                    id: 501,
+                    name: "강남 더채플 웨딩홀",
+                    type: "단독홀 · 밝은 채플 · 90분",
+                    rental: 550,
+                    meal: 7.5,
+                    guests: 200,
+                    perks: "생화장식 풀세팅, 4중주 연주, 혼주 메이크업 2인, 플라워샤워",
+                    note: "천고가 높고 햇살이 예쁨! 뷔페 음식 퀄리티가 엄청 좋음",
+                    selected: true
+                },
+                {
+                    id: 502,
+                    name: "아펠가모 반포점",
+                    type: "단독홀 · 경건한 채플 · 90분",
+                    rental: 600,
+                    meal: 8.2,
+                    guests: 200,
+                    perks: "음주류 무제한, 폐백실 무료, 수모비 포함, 시식 6인 무료",
+                    note: "밥펠가모라는 별명답게 하객 만족도 최상, 예약 경쟁 치열함",
+                    selected: false
+                },
+                {
+                    id: 503,
+                    name: "빌라드지디 야외가든",
+                    type: "하우스 야외웨딩 · 3시간",
+                    rental: 750,
+                    meal: 9.0,
+                    guests: 150,
+                    perks: "야외 가든 파티, 애프터파티 가능, 본식 스냅 제휴 할인",
+                    note: "프라이빗하고 영화 같은 분위기! 우천 시 실내 전환 옵션 확인",
+                    selected: false
+                }
+            ],
+            loans: [
+                {
+                    id: 601,
+                    name: "신혼부부 디딤돌 주택담보대출",
+                    principal: 35000,
+                    rate: 2.85,
+                    years: 30,
+                    method: "equal-pi",
+                    note: "생애최초 우대금리 적용 · 30년 만기"
+                },
+                {
+                    id: 602,
+                    name: "부족자금 신용대출 (보금자리/마통)",
+                    principal: 4000,
+                    rate: 4.3,
+                    years: 10,
+                    method: "equal-p",
+                    note: "보너스 및 성과급으로 중도상환 목표!"
+                }
+            ],
             weddingMeta: {
                 venue: "강남 더채플 웨딩홀 (단독홀 · 밝은 채플)",
                 date: "2026-11-14",
+                houseDate: "2027-05-01",
                 memo: "본식 스냅 2인 작가 + 아이폰 스냅 + 4K DVD 꼭 챙기기! 🤍"
             },
             weddingItems: [
-                { id: 401, category: "웨딩홀/식대", name: "웨딩홀 대관료 + 생화장식 + 보증인원 200명 식대", amount: 1650, done: true },
+                { id: 401, category: "웨딩홀/식대", name: "웨딩홀 대관료 + 생화장식 + 보증인원 200명 식대", amount: 2050, done: true },
                 { id: 402, category: "스드메", name: "스드메 패키지 (인물중심 스튜디오 + 본식 드레스 2벌)", amount: 380, done: true },
                 { id: 403, category: "스냅/영상", name: "본식 스냅 2인 작가 + 원판 앨범 + 아이폰 스냅 추가", amount: 180, done: false },
                 { id: 404, category: "스냅/영상", name: "본식 4K 풀영상 DVD 촬영", amount: 90, done: false },
@@ -529,9 +818,16 @@
             ]
         };
 
-        // 상태 데이터 로드
+        // 상태 데이터 로드 (구버전 데이터에 venueComparisons, loans가 없는 경우 기본값 보완)
         let appData = JSON.parse(localStorage.getItem('sweetHomeWeddingData')) || JSON.parse(JSON.stringify(defaultData));
+        if (!appData.venueComparisons) {
+            appData.venueComparisons = JSON.parse(JSON.stringify(defaultData.venueComparisons));
+        }
+        if (!appData.loans) {
+            appData.loans = JSON.parse(JSON.stringify(defaultData.loans));
+        }
         let budgetChartInstance = null;
+        let venueChartInstance = null;
 
         // GitHub 실시간 동기화 설정 로드 (URL 파라미터로 공유받은 경우 자동 적용)
         const urlParams = new URLSearchParams(window.location.search);
@@ -733,7 +1029,7 @@
 
         // 숫자 포맷 (예: 12500 -> 1억 2,500만원 또는 12,500만원)
         function formatMoney(num) {
-            const n = Number(num) || 0;
+            const n = Math.round(Number(num) || 0);
             if (n >= 10000) {
                 const eok = Math.floor(n / 10000);
                 const man = n % 10000;
@@ -772,6 +1068,8 @@
         function addSavingsGoal(e) {
             e.preventDefault();
             const title = document.getElementById('goal-title').value;
+            const bank = document.getElementById('goal-bank').value.trim();
+            const account = document.getElementById('goal-account').value.trim();
             const current = Number(document.getElementById('goal-current').value);
             const target = Number(document.getElementById('goal-target').value);
             const date = document.getElementById('goal-date').value;
@@ -779,6 +1077,8 @@
             appData.savingsGoals.push({
                 id: Date.now(),
                 title,
+                bank,
+                account,
                 current,
                 target,
                 date
@@ -787,6 +1087,21 @@
             toggleModal('goal-modal');
             saveData();
             showToast('새로운 저축 목표가 추가되었어요! 화이팅! 🐷', '✨');
+        }
+
+        function copyAccountNumber(bank, account) {
+            if (!account) {
+                showToast('등록된 계좌번호가 없어요. 연필 버튼으로 입력해주세요!', 'ℹ️');
+                return;
+            }
+            const textToCopy = bank ? `${bank} ${account}` : account;
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`계좌번호가 복사되었어요! (${textToCopy}) 📋`, '💰');
         }
 
         function updateGoalAmount(id, delta) {
@@ -911,6 +1226,18 @@
         }
 
         // ================= 5. 결혼식 & 스냅 관련 함수 =================
+        function updateTopDday(type, newDate) {
+            if (type === 'wedding') {
+                appData.weddingMeta.date = newDate;
+                document.getElementById('wedding-date').value = newDate;
+                showToast('결혼식 디데이 날짜가 업데이트되었어요! 💒', '💍');
+            } else if (type === 'house') {
+                appData.weddingMeta.houseDate = newDate;
+                showToast('내 집 마련 디데이 날짜가 업데이트되었어요! 🏡', '✨');
+            }
+            saveData();
+        }
+
         function updateWeddingMeta() {
             appData.weddingMeta.venue = document.getElementById('wedding-venue').value;
             appData.weddingMeta.date = document.getElementById('wedding-date').value;
@@ -951,6 +1278,434 @@
             saveData();
         }
 
+        // ================= 5-2. 대출 & 원금/이자 상환 계산 함수 =================
+        // 대출 1건당 첫 달 원금, 첫 달 이자, 월 총 상환액, 총 이자 계산 (단위: 만원)
+        function calculateLoanDetails(loan) {
+            const P = Number(loan.principal) || 0; // 만원
+            const annualRate = Number(loan.rate) || 0;
+            const years = Number(loan.years) || 1;
+            const months = years * 12;
+            const r = (annualRate / 100) / 12; // 월 이자율
+
+            let firstMonthPrincipal = 0;
+            let firstMonthInterest = P * r;
+            let firstMonthTotal = 0;
+            let totalInterest = 0;
+
+            if (loan.method === 'equal-pi') {
+                // 원리금균등상환
+                if (r === 0) {
+                    firstMonthPrincipal = P / months;
+                    firstMonthTotal = firstMonthPrincipal;
+                    totalInterest = 0;
+                } else {
+                    const factor = Math.pow(1 + r, months);
+                    firstMonthTotal = (P * r * factor) / (factor - 1);
+                    firstMonthPrincipal = firstMonthTotal - firstMonthInterest;
+                    totalInterest = (firstMonthTotal * months) - P;
+                }
+            } else if (loan.method === 'equal-p') {
+                // 원금균등상환 (첫 달 기준)
+                firstMonthPrincipal = P / months;
+                firstMonthTotal = firstMonthPrincipal + firstMonthInterest;
+                totalInterest = (P * r * (months + 1)) / 2;
+            } else {
+                // 만기일시상환 (매월 이자만 납부)
+                firstMonthPrincipal = 0;
+                firstMonthTotal = firstMonthInterest;
+                totalInterest = firstMonthInterest * months;
+            }
+
+            return {
+                firstMonthPrincipal,
+                firstMonthInterest,
+                firstMonthTotal,
+                totalInterest
+            };
+        }
+
+        function formatMonthlyWon(manWon) {
+            const won = Math.round((Number(manWon) || 0) * 10000);
+            if (won >= 10000) {
+                const man = Math.floor(won / 10000);
+                const rest = won % 10000;
+                return rest > 0 ? `${man.toLocaleString()}만 ${rest.toLocaleString()}원` : `${man.toLocaleString()}만원`;
+            }
+            return `${won.toLocaleString()}원`;
+        }
+
+        function getLoanMethodLabel(method) {
+            if (method === 'equal-pi') return '원리금균등';
+            if (method === 'equal-p') return '원금균등';
+            return '만기일시(이자만)';
+        }
+
+        function addLoanItem(e) {
+            e.preventDefault();
+            const name = document.getElementById('loan-name').value.trim();
+            const principal = Number(document.getElementById('loan-principal').value) || 0;
+            const rate = Number(document.getElementById('loan-rate').value) || 0;
+            const years = Number(document.getElementById('loan-years').value) || 30;
+            const method = document.getElementById('loan-method').value;
+
+            appData.loans.push({
+                id: Date.now(),
+                name,
+                principal,
+                rate,
+                years,
+                method,
+                note: ''
+            });
+            e.target.reset();
+            document.getElementById('loan-years').value = '30';
+            saveData();
+            showToast('대출 계획이 추가되고 원금·이자가 계산되었어요! 🏦', '🧮');
+        }
+
+        function deleteLoanItem(id) {
+            appData.loans = appData.loans.filter(l => l.id !== id);
+            saveData();
+            showToast('대출 항목이 삭제되었어요.', '🗑️');
+        }
+
+        // ================= 6. 웨딩홀 견적 비교 관련 함수 =================
+        function openVenueModal(editId = null) {
+            if (editId) {
+                const v = appData.venueComparisons.find(item => item.id === editId);
+                if (!v) return;
+                document.getElementById('venue-modal-title').innerText = '✏️ 웨딩홀 견적 수정하기';
+                document.getElementById('venue-edit-id').value = v.id;
+                document.getElementById('v-name').value = v.name;
+                document.getElementById('v-type').value = v.type;
+                document.getElementById('v-rental').value = v.rental;
+                document.getElementById('v-meal').value = v.meal;
+                document.getElementById('v-guests').value = v.guests;
+                document.getElementById('v-perks').value = v.perks || '';
+                document.getElementById('v-note').value = v.note || '';
+            } else {
+                document.getElementById('venue-modal-title').innerText = '🏛️ 비교할 웨딩홀 견적 등록';
+                document.getElementById('venue-edit-id').value = '';
+                document.getElementById('v-name').value = '';
+                document.getElementById('v-type').value = '';
+                document.getElementById('v-rental').value = '';
+                document.getElementById('v-meal').value = '';
+                document.getElementById('v-guests').value = '200';
+                document.getElementById('v-perks').value = '';
+                document.getElementById('v-note').value = '';
+            }
+            toggleModal('venue-modal');
+        }
+
+        function saveVenueCompare(e) {
+            e.preventDefault();
+            const editId = document.getElementById('venue-edit-id').value;
+            const venueObj = {
+                id: editId ? Number(editId) : Date.now(),
+                name: document.getElementById('v-name').value.trim(),
+                type: document.getElementById('v-type').value.trim(),
+                rental: Number(document.getElementById('v-rental').value) || 0,
+                meal: Number(document.getElementById('v-meal').value) || 0,
+                guests: Number(document.getElementById('v-guests').value) || 0,
+                perks: document.getElementById('v-perks').value.trim(),
+                note: document.getElementById('v-note').value.trim(),
+                selected: false
+            };
+
+            if (editId) {
+                const idx = appData.venueComparisons.findIndex(v => v.id === Number(editId));
+                if (idx !== -1) {
+                    venueObj.selected = appData.venueComparisons[idx].selected;
+                    appData.venueComparisons[idx] = venueObj;
+                }
+                showToast('웨딩홀 견적이 수정되었어요! 🏛️', '✨');
+            } else {
+                appData.venueComparisons.push(venueObj);
+                showToast('비교할 웨딩홀이 추가되었어요! 🏛️', '💐');
+            }
+            toggleModal('venue-modal');
+            saveData();
+        }
+
+        function selectMainVenue(id) {
+            appData.venueComparisons.forEach(v => {
+                v.selected = (v.id === id);
+                if (v.selected) {
+                    const totalVenueCost = Math.round(v.rental + (v.meal * v.guests));
+                    appData.weddingMeta.venue = `${v.name} (${v.type})`;
+                    // 웨딩 예산 리스트의 첫 번째 '웨딩홀/식대' 항목이 있으면 금액도 자동 연동
+                    const hallBudgetItem = appData.weddingItems.find(item => item.category === '웨딩홀/식대');
+                    if (hallBudgetItem) {
+                        hallBudgetItem.name = `${v.name} 대관료(${v.rental}만) + 식대(${v.meal}만×${v.guests}명)`;
+                        hallBudgetItem.amount = totalVenueCost;
+                    }
+                }
+            });
+            saveData();
+            showToast('최종 웨딩홀로 선택되어 예산표에도 자동 반영되었어요! 🎉', '💒');
+        }
+
+        function deleteVenueCompare(id) {
+            appData.venueComparisons = appData.venueComparisons.filter(v => v.id !== id);
+            saveData();
+            showToast('웨딩홀 비교 카드가 삭제되었어요.', '🗑️');
+        }
+
+        // ================= 공통 수정 모달 및 계좌 복사 함수 =================
+        function copyAccountText(text) {
+            if (!text) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`계좌번호(${text})가 복사되었어요! 💸`, '📋');
+        }
+
+        function openEditModal(type, id) {
+            document.getElementById('edit-type').value = type;
+            document.getElementById('edit-id').value = id;
+            const container = document.getElementById('edit-fields-container');
+
+            if (type === 'goal') {
+                const g = appData.savingsGoals.find(item => item.id === id);
+                if (!g) return;
+                document.getElementById('edit-modal-title').innerText = '🐷 저축 통장 정보 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">목표 통장 이름</label>
+                        <input type="text" id="ed-title" value="${g.title}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">은행명</label>
+                            <input type="text" id="ed-bank" value="${g.bank || ''}" placeholder="예: 카카오뱅크" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">계좌번호</label>
+                            <input type="text" id="ed-account" value="${g.account || ''}" placeholder="예: 3333-01-..." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">현재 모은 돈 (만원)</label>
+                            <input type="number" id="ed-current" value="${g.current}" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">목표 금액 (만원)</label>
+                            <input type="number" id="ed-target" value="${g.target}" required min="1" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">목표 날짜</label>
+                        <input type="date" id="ed-date" value="${g.date}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            } else if (type === 'house') {
+                const item = appData.houseItems.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('edit-modal-title').innerText = '🏠 집 구매/부대비용 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">구분</label>
+                        <select id="ed-cat" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                            <option value="매매/중도금" ${item.category === '매매/중도금' ? 'selected' : ''}>🏠 매매대금/중도금</option>
+                            <option value="리모델링/수리" ${item.category === '리모델링/수리' ? 'selected' : ''}>🔨 리모델링/수리</option>
+                            <option value="복비/법무사" ${item.category === '복비/법무사' ? 'selected' : ''}>🤝 복비/법무사비</option>
+                            <option value="세금/체납정산" ${item.category === '세금/체납정산' ? 'selected' : ''}>🧾 취득세/세금체납</option>
+                            <option value="기타부대비용" ${item.category === '기타부대비용' ? 'selected' : ''}>📦 이사/기타비용</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">세부 내용</label>
+                        <input type="text" id="ed-name" value="${item.name}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">금액 (만원)</label>
+                        <input type="number" id="ed-amount" value="${item.amount}" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            } else if (type === 'wishlist') {
+                const w = appData.wishlistHouses.find(i => i.id === id);
+                if (!w) return;
+                document.getElementById('edit-modal-title').innerText = '📍 찜한 매물 정보 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">단지명</label>
+                        <input type="text" id="ed-name" value="${w.name}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">위치</label>
+                            <input type="text" id="ed-loc" value="${w.location}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">평수</label>
+                            <input type="text" id="ed-size" value="${w.size}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">매매가 (만원)</label>
+                        <input type="number" id="ed-price" value="${w.price}" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">매물 링크</label>
+                        <input type="url" id="ed-url" value="${w.url || ''}" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">메모</label>
+                        <input type="text" id="ed-note" value="${w.note || ''}" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            } else if (type === 'appliance') {
+                const a = appData.appliances.find(i => i.id === id);
+                if (!a) return;
+                document.getElementById('edit-modal-title').innerText = '📺 가전/혼수 품목 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">품목명</label>
+                        <input type="text" id="ed-name" value="${a.name}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">모델/메모</label>
+                        <input type="text" id="ed-brand" value="${a.brand || ''}" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">금액 (만원)</label>
+                        <input type="number" id="ed-amount" value="${a.amount}" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            } else if (type === 'wedding') {
+                const w = appData.weddingItems.find(i => i.id === id);
+                if (!w) return;
+                document.getElementById('edit-modal-title').innerText = '💒 결혼식 준비 항목 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">카테고리</label>
+                        <select id="ed-cat" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                            <option value="웨딩홀/식대" ${w.category === '웨딩홀/식대' ? 'selected' : ''}>🏛️ 웨딩홀 대관/식대</option>
+                            <option value="스드메" ${w.category === '스드메' ? 'selected' : ''}>👗 스드메</option>
+                            <option value="스냅/영상" ${w.category === '스냅/영상' ? 'selected' : ''}>📸 본식 스냅 / DVD</option>
+                            <option value="예물/예단" ${w.category === '예물/예단' ? 'selected' : ''}>💍 예물 / 웨딩밴드</option>
+                            <option value="신혼여행/기타" ${w.category === '신혼여행/기타' ? 'selected' : ''}>✈️ 신혼여행 / 기타</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">세부 내용</label>
+                        <input type="text" id="ed-name" value="${w.name}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">예산 (만원)</label>
+                        <input type="number" id="ed-amount" value="${w.amount}" required min="0" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            } else if (type === 'loan') {
+                const l = appData.loans.find(i => i.id === id);
+                if (!l) return;
+                document.getElementById('edit-modal-title').innerText = '🏦 대출 조건 & 금리 수정';
+                container.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">대출 이름</label>
+                        <input type="text" id="ed-name" value="${l.name}" required class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">대출 원금 (만원)</label>
+                            <input type="number" id="ed-principal" value="${l.principal}" required min="1" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">연 금리 (%)</label>
+                            <input type="number" id="ed-rate" value="${l.rate}" required min="0" step="0.01" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">상환 기간 (년)</label>
+                            <input type="number" id="ed-years" value="${l.years}" required min="1" max="50" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1">상환 방식</label>
+                            <select id="ed-method" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                                <option value="equal-pi" ${l.method === 'equal-pi' ? 'selected' : ''}>원리금균등</option>
+                                <option value="equal-p" ${l.method === 'equal-p' ? 'selected' : ''}>원금균등</option>
+                                <option value="bullet" ${l.method === 'bullet' ? 'selected' : ''}>만기일시(이자만)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 mb-1">메모 (우대금리 조건, 중도상환 계획 등)</label>
+                        <input type="text" id="ed-note" value="${l.note || ''}" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                `;
+            }
+
+            toggleModal('universal-edit-modal');
+        }
+
+        function submitUniversalEdit(e) {
+            e.preventDefault();
+            const type = document.getElementById('edit-type').value;
+            const id = Number(document.getElementById('edit-id').value);
+
+            if (type === 'goal') {
+                const g = appData.savingsGoals.find(item => item.id === id);
+                if (g) {
+                    g.title = document.getElementById('ed-title').value;
+                    g.bank = document.getElementById('ed-bank').value;
+                    g.account = document.getElementById('ed-account').value;
+                    g.current = Number(document.getElementById('ed-current').value);
+                    g.target = Number(document.getElementById('ed-target').value);
+                    g.date = document.getElementById('ed-date').value;
+                }
+            } else if (type === 'house') {
+                const item = appData.houseItems.find(i => i.id === id);
+                if (item) {
+                    item.category = document.getElementById('ed-cat').value;
+                    item.name = document.getElementById('ed-name').value;
+                    item.amount = Number(document.getElementById('ed-amount').value);
+                }
+            } else if (type === 'wishlist') {
+                const w = appData.wishlistHouses.find(i => i.id === id);
+                if (w) {
+                    w.name = document.getElementById('ed-name').value;
+                    w.location = document.getElementById('ed-loc').value;
+                    w.size = document.getElementById('ed-size').value;
+                    w.price = Number(document.getElementById('ed-price').value);
+                    w.url = document.getElementById('ed-url').value;
+                    w.note = document.getElementById('ed-note').value;
+                }
+            } else if (type === 'appliance') {
+                const a = appData.appliances.find(i => i.id === id);
+                if (a) {
+                    a.name = document.getElementById('ed-name').value;
+                    a.brand = document.getElementById('ed-brand').value;
+                    a.amount = Number(document.getElementById('ed-amount').value);
+                }
+            } else if (type === 'wedding') {
+                const w = appData.weddingItems.find(i => i.id === id);
+                if (w) {
+                    w.category = document.getElementById('ed-cat').value;
+                    w.name = document.getElementById('ed-name').value;
+                    w.amount = Number(document.getElementById('ed-amount').value);
+                }
+            } else if (type === 'loan') {
+                const l = appData.loans.find(i => i.id === id);
+                if (l) {
+                    l.name = document.getElementById('ed-name').value;
+                    l.principal = Number(document.getElementById('ed-principal').value);
+                    l.rate = Number(document.getElementById('ed-rate').value);
+                    l.years = Number(document.getElementById('ed-years').value);
+                    l.method = document.getElementById('ed-method').value;
+                    l.note = document.getElementById('ed-note').value;
+                }
+            }
+
+            toggleModal('universal-edit-modal');
+            saveData();
+            showToast('내용이 깔끔하게 수정되었어요! ✏️', '💖');
+        }
+
         // 전체 초기화
         function resetAllData() {
             appData = JSON.parse(JSON.stringify(defaultData));
@@ -974,8 +1729,17 @@
 
             // 상단 대시보드 DOM 업데이트
             document.getElementById('total-remaining-pct').innerText = `${remainingPct}%`;
-            document.getElementById('total-saved-display').innerText = totalSaved.toLocaleString();
-            document.getElementById('total-needed-display').innerText = totalNeeded.toLocaleString();
+            document.getElementById('total-saved-display').innerText = formatMoney(totalSaved);
+
+            // 상단 핵심 디데이(결혼식 & 내 집 마련) 업데이트
+            const wDate = appData.weddingMeta.date || '';
+            const hDate = appData.weddingMeta.houseDate || '2027-05-01';
+            document.getElementById('top-wedding-date').value = wDate;
+            document.getElementById('top-wedding-dday').innerText = wDate ? calculateDdayText(wDate) : '날짜를 선택해주세요';
+            document.getElementById('top-house-date').value = hDate;
+            document.getElementById('top-house-dday').innerText = hDate ? calculateDdayText(hDate) : '날짜를 선택해주세요';
+
+            document.getElementById('total-needed-display').innerText = formatMoney(totalNeeded);
             document.getElementById('total-progress-bar').style.width = `${Math.max(8, achievedPct)}%`;
             document.getElementById('total-achieved-pct').innerText = `${achievedPct}% 달성!`;
             document.getElementById('total-shortfall-display').innerText = formatMoney(shortfall);
@@ -983,6 +1747,38 @@
             document.getElementById('summary-house').innerText = formatMoney(houseTotal);
             document.getElementById('summary-appliance').innerText = formatMoney(applianceTotal);
             document.getElementById('summary-wedding').innerText = formatMoney(weddingTotal);
+
+            // 대출 총계 및 월 원금/이자 합산
+            let totalLoanPrincipal = 0;
+            let totalMonthlyPrincipal = 0;
+            let totalMonthlyInterest = 0;
+            let totalLoanInterest = 0;
+
+            appData.loans.forEach(l => {
+                const calc = calculateLoanDetails(l);
+                totalLoanPrincipal += Number(l.principal) || 0;
+                totalMonthlyPrincipal += calc.firstMonthPrincipal;
+                totalMonthlyInterest += calc.firstMonthInterest;
+                totalLoanInterest += calc.totalInterest;
+            });
+            const totalMonthlyPayment = totalMonthlyPrincipal + totalMonthlyInterest;
+
+            const summaryLoanEl = document.getElementById('summary-loan');
+            if (summaryLoanEl) {
+                summaryLoanEl.innerText = `${formatMoney(totalLoanPrincipal)} (월 ${Math.round(totalMonthlyPayment).toLocaleString()}만)`;
+            }
+            if (document.getElementById('loan-total-principal')) {
+                document.getElementById('loan-total-principal').innerText = formatMoney(totalLoanPrincipal);
+                document.getElementById('loan-total-monthly').innerText = formatMonthlyWon(totalMonthlyPayment);
+                document.getElementById('loan-monthly-principal-sum').innerText = formatMonthlyWon(totalMonthlyPrincipal);
+                document.getElementById('loan-monthly-interest-sum').innerText = formatMonthlyWon(totalMonthlyInterest);
+                document.getElementById('loan-total-interest-sum').innerText = formatMoney(totalLoanInterest);
+
+                const pRatio = totalMonthlyPayment > 0 ? Math.round((totalMonthlyPrincipal / totalMonthlyPayment) * 100) : 50;
+                const iRatio = Math.max(0, 100 - pRatio);
+                document.getElementById('loan-principal-ratio-bar').style.width = `${pRatio}%`;
+                document.getElementById('loan-interest-ratio-bar').style.width = `${iRatio}%`;
+            }
 
             document.getElementById('house-total-cost').innerText = formatMoney(houseTotal);
             document.getElementById('appliance-total-cost').innerText = formatMoney(applianceTotal);
@@ -998,20 +1794,30 @@
                 const remPct = Math.max(0, 100 - pct);
                 const ddayText = calculateDdayText(g.date);
                 return `
-                <div class="cute-card bg-white rounded-3xl p-5 border-2 border-emerald-100 shadow-sm flex flex-col justify-between space-y-3">
+                <div class="cute-card bg-white rounded-3xl p-4 sm:p-5 border-2 border-emerald-100 shadow-sm flex flex-col justify-between space-y-3">
                     <div>
                         <div class="flex justify-between items-start gap-2">
-                            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full">${ddayText}</span>
-                            <button onclick="deleteGoal(${g.id})" class="text-gray-300 hover:text-rose-400 text-sm"><i class="fa-solid fa-trash"></i></button>
+                            <span class="bg-emerald-100 text-emerald-700 text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-full">${ddayText}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openEditModal('goal', ${g.id})" class="text-gray-400 hover:text-emerald-600 text-xs sm:text-sm p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteGoal(${g.id})" class="text-gray-300 hover:text-rose-400 text-xs sm:text-sm p-1" title="삭제"><i class="fa-solid fa-trash"></i></button>
+                            </div>
                         </div>
-                        <h3 class="font-cute text-lg text-gray-800 mt-2">${g.title}</h3>
-                        <p class="text-xs text-gray-400">목표일: ${g.date} · 완료까지 <strong class="text-emerald-600">${remPct}%</strong> 남음</p>
+                        <h3 class="font-cute text-base sm:text-lg text-gray-800 mt-2">${g.title}</h3>
+                        ${(g.bank || g.account) ? `
+                        <div class="mt-1.5 bg-emerald-50/70 border border-emerald-100 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                            <div class="text-[11px] text-emerald-800 truncate">
+                                <span class="font-bold">${g.bank || '계좌'}</span> <span class="text-gray-600">${g.account || ''}</span>
+                            </div>
+                            ${g.account ? `<button onclick="copyAccountText('${g.account}')" class="bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-lg shrink-0 transition">복사</button>` : ''}
+                        </div>` : ''}
+                        <p class="text-[11px] sm:text-xs text-gray-400 mt-1.5">목표일: ${g.date} · 완료까지 <strong class="text-emerald-600">${remPct}%</strong> 남음</p>
                     </div>
 
                     <div class="space-y-1.5">
                         <div class="flex justify-between text-xs font-bold">
-                            <span class="text-emerald-600">${g.current.toLocaleString()}만원</span>
-                            <span class="text-gray-500">목표 ${g.target.toLocaleString()}만원</span>
+                            <span class="text-emerald-600">${formatMoney(g.current)}</span>
+                            <span class="text-gray-500">목표 ${formatMoney(g.target)}</span>
                         </div>
                         <div class="w-full h-4 bg-emerald-50 rounded-full p-0.5 border border-emerald-200">
                             <div class="progress-bar-fill h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full text-[10px] text-white font-bold flex items-center justify-center" style="width: ${Math.max(10, pct)}%">
@@ -1040,57 +1846,210 @@
                             <span class="text-xs sm:text-sm font-medium ${item.paid ? 'line-through text-gray-400' : 'text-gray-800'} leading-snug">${item.name}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <span class="font-cute text-sm sm:text-base text-sky-700 whitespace-nowrap">${formatMoney(item.amount)}</span>
-                        <button onclick="deleteHouseItem(${item.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm p-1"><i class="fa-solid fa-xmark"></i></button>
+                        <button onclick="openEditModal('house', ${item.id})" class="text-gray-400 hover:text-sky-600 text-xs sm:text-sm p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteHouseItem(${item.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm p-1" title="삭제"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 </div>
             `).join('');
 
+            // 3-2. 대출 & 원금/이자 상환 카드 렌더링
+            const loanListEl = document.getElementById('loan-list');
+            if (loanListEl) {
+                loanListEl.innerHTML = appData.loans.map(l => {
+                    const calc = calculateLoanDetails(l);
+                    const pPct = calc.firstMonthTotal > 0 ? Math.round((calc.firstMonthPrincipal / calc.firstMonthTotal) * 100) : 0;
+                    const iPct = Math.max(0, 100 - pPct);
+                    return `
+                    <div class="cute-card bg-indigo-50/30 rounded-2xl p-4 border-2 border-indigo-100 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="bg-indigo-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full">연 ${l.rate}%</span>
+                                    <span class="bg-white border border-indigo-200 text-indigo-700 text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full">${l.years}년 · ${getLoanMethodLabel(l.method)}</span>
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="openEditModal('loan', ${l.id})" class="text-gray-400 hover:text-indigo-600 text-xs p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                                    <button onclick="deleteLoanItem(${l.id})" class="text-gray-300 hover:text-rose-500 text-xs p-1" title="삭제"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+
+                            <h3 class="font-cute text-base sm:text-lg text-gray-800 mt-2">${l.name}</h3>
+                            <p class="text-xs text-indigo-700 font-bold mt-0.5">대출 원금: <span class="text-sm sm:text-base">${formatMoney(l.principal)}</span></p>
+
+                            <!-- 월 상환액 상세 (원금 vs 이자 분리 표시) -->
+                            <div class="mt-2.5 bg-white p-3 rounded-xl border border-indigo-100 space-y-1.5">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-indigo-700 font-bold">● 매월 원금 상환액</span>
+                                    <span class="font-bold text-indigo-800">${formatMonthlyWon(calc.firstMonthPrincipal)} <span class="text-[10px] text-gray-400">(${pPct}%)</span></span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-rose-500 font-bold">● 매월 이자 납부액</span>
+                                    <span class="font-bold text-rose-600">${formatMonthlyWon(calc.firstMonthInterest)} <span class="text-[10px] text-gray-400">(${iPct}%)</span></span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                                    <div class="bg-indigo-500 h-full" style="width: ${pPct}%"></div>
+                                    <div class="bg-rose-400 h-full" style="width: ${iPct}%"></div>
+                                </div>
+                                <div class="border-t border-indigo-50 pt-1.5 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-gray-700">월 총 상환액 (첫 달 기준)</span>
+                                    <span class="font-cute text-base sm:text-lg text-indigo-700">${formatMonthlyWon(calc.firstMonthTotal)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-[11px] text-gray-500 pt-1">
+                            <span>${l.note ? '💬 ' + l.note : '만기까지 총 예상 이자'}</span>
+                            <span class="font-bold text-rose-500 shrink-0">총 이자 ${formatMoney(calc.totalInterest)}</span>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+
             // 4. 찜한 매물 위시리스트 렌더링
             const wishContainer = document.getElementById('wishlist-container');
             wishContainer.innerHTML = appData.wishlistHouses.map(w => `
-                <div class="cute-card bg-teal-50/30 rounded-3xl p-5 border-2 border-teal-100 flex flex-col justify-between space-y-3">
+                <div class="cute-card bg-teal-50/30 rounded-3xl p-4 sm:p-5 border-2 border-teal-100 flex flex-col justify-between space-y-3">
                     <div>
                         <div class="flex justify-between items-start">
                             <span class="bg-teal-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">${w.size}</span>
-                            <button onclick="deleteWishlistHouse(${w.id})" class="text-gray-300 hover:text-rose-500 text-sm"><i class="fa-solid fa-trash"></i></button>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openEditModal('wishlist', ${w.id})" class="text-gray-400 hover:text-teal-600 text-sm p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteWishlistHouse(${w.id})" class="text-gray-300 hover:text-rose-500 text-sm p-1" title="삭제"><i class="fa-solid fa-trash"></i></button>
+                            </div>
                         </div>
-                        <h3 class="font-cute text-lg text-gray-800 mt-2">${w.name}</h3>
+                        <h3 class="font-cute text-base sm:text-lg text-gray-800 mt-2">${w.name}</h3>
                         <p class="text-xs text-teal-700 font-medium mt-0.5"><i class="fa-solid fa-location-dot"></i> ${w.location}</p>
                         <div class="mt-3 bg-white p-2.5 rounded-xl border border-teal-100">
-                            <span class="text-xs text-gray-400 block">희망 매매가</span>
-                            <span class="font-cute text-xl text-teal-700">${formatMoney(w.price)}</span>
+                            <span class="text-[10px] text-gray-400 block">매매 희망가</span>
+                            <span class="font-cute text-lg sm:text-xl text-teal-600">${formatMoney(w.price)}</span>
                         </div>
-                        <p class="text-xs text-gray-600 mt-2 bg-white/60 p-2 rounded-lg">💬 ${w.note || '특이사항 메모 없음'}</p>
+                        ${w.note ? `<p class="text-xs text-gray-600 mt-2 bg-white/70 p-2 rounded-lg">💬 ${w.note}</p>` : ''}
                     </div>
-                    ${w.url ? `
-                    <a href="${w.url}" target="_blank" rel="noopener noreferrer" class="w-full bg-teal-500 hover:bg-teal-600 text-white text-center font-bold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-1">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 매물 링크 바로보기
-                    </a>` : `<div class="text-center text-xs text-gray-400 py-2">등록된 링크 없음</div>`}
+                    <div class="pt-2">
+                        ${w.url ? `<a href="${w.url}" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-teal-500 hover:bg-teal-600 text-white font-bold text-xs py-2 rounded-xl transition"><i class="fa-solid fa-arrow-up-right-from-square"></i> 매물 링크 바로보기</a>` : `<span class="block w-full text-center bg-gray-100 text-gray-400 text-xs py-2 rounded-xl">등록된 링크 없음</span>`}
+                    </div>
                 </div>
             `).join('');
 
             // 5. 가전/혼수 리스트 렌더링
             const appList = document.getElementById('appliance-list');
             appList.innerHTML = appData.appliances.map(a => `
-                <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3.5 rounded-2xl border ${a.purchased ? 'bg-gray-50 border-gray-200 opacity-70' : 'bg-amber-50/30 border-amber-100'}">
-                    <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-                        <input type="checkbox" ${a.purchased ? 'checked' : ''} onchange="toggleAppliancePurchased(${a.id})" class="w-4 h-4 sm:w-5 sm:h-5 accent-amber-500 rounded cursor-pointer shrink-0">
+                <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl border ${a.purchased ? 'bg-gray-50 border-gray-200 opacity-70' : 'bg-amber-50/30 border-amber-100'}">
+                    <div class="flex items-start sm:items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                        <input type="checkbox" ${a.purchased ? 'checked' : ''} onchange="toggleAppliancePurchased(${a.id})" class="w-4 h-4 sm:w-5 sm:h-5 mt-0.5 sm:mt-0 accent-amber-500 rounded cursor-pointer shrink-0">
                         <div class="min-w-0">
-                            <div class="text-xs sm:text-sm font-bold ${a.purchased ? 'line-through text-gray-400' : 'text-gray-800'} leading-snug">${a.name}</div>
-                            <div class="text-[11px] sm:text-xs text-gray-400 truncate">${a.brand || '모델 미정'}</div>
+                            <span class="text-xs sm:text-sm font-bold ${a.purchased ? 'line-through text-gray-400' : 'text-gray-800'} block truncate">${a.name}</span>
+                            ${a.brand ? `<span class="text-[11px] text-gray-500 block truncate">${a.brand}</span>` : ''}
                         </div>
                     </div>
-                    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                        <input type="number" value="${a.amount}" onchange="updateApplianceAmount(${a.id}, this.value)" class="w-16 sm:w-20 text-right bg-white border border-amber-200 rounded-lg px-1.5 sm:px-2 py-1 text-xs sm:text-sm font-bold text-amber-700 focus:outline-none focus:border-amber-400">
-                        <span class="text-[11px] sm:text-xs font-bold text-gray-500">만원</span>
-                        <button onclick="deleteApplianceItem(${a.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm ml-0.5 p-1"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <span class="font-cute text-sm sm:text-base text-amber-700 whitespace-nowrap">${formatMoney(a.amount)}</span>
+                        <button onclick="openEditModal('appliance', ${a.id})" class="text-gray-400 hover:text-amber-600 text-xs sm:text-sm p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteApplianceItem(${a.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm p-1" title="삭제"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 </div>
             `).join('');
 
-            // 6. 결혼식 메타 정보 및 리스트 렌더링
+            // 6. 웨딩홀 견적 비교 카드 & 그래프 & 비교표 렌더링
+            const venueContainer = document.getElementById('venue-compare-container');
+            const venueTableBody = document.getElementById('venue-compare-table-body');
+            if (venueContainer) {
+                // 최저가 및 최고가 홀 찾기 (비교 뱃지 및 그래프 강조용)
+                const totals = appData.venueComparisons.map(v => Math.round(v.rental + (v.meal * v.guests)));
+                const minTotal = totals.length > 0 ? Math.min(...totals) : 0;
+                const maxTotal = totals.length > 0 ? Math.max(...totals) : 0;
+
+                // 그래프 및 최고가 뱃지 업데이트
+                updateVenueChart(appData.venueComparisons, maxTotal);
+
+                // 한눈에 보는 비교표 렌더링
+                if (venueTableBody) {
+                    venueTableBody.innerHTML = appData.venueComparisons.map(v => {
+                        const mealTotal = Math.round(v.meal * v.guests);
+                        const totalCost = Math.round(v.rental + mealTotal);
+                        const isHighest = (totals.length > 1 && totalCost === maxTotal);
+                        const isCheapest = (totals.length > 1 && totalCost === minTotal);
+
+                        return `
+                        <tr class="${isHighest ? 'bg-rose-50/60' : (v.selected ? 'bg-purple-50/60' : 'hover:bg-gray-50')}">
+                            <td class="py-2 px-2.5 font-bold text-gray-800 whitespace-nowrap">
+                                ${v.name}
+                                ${isHighest ? '<span class="ml-1 bg-rose-500 text-white text-[9px] px-1.5 py-0.5 rounded-full">최고가</span>' : ''}
+                                ${isCheapest ? '<span class="ml-1 bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full">최저가</span>' : ''}
+                                ${v.selected ? '<span class="ml-1 bg-purple-600 text-white text-[9px] px-1.5 py-0.5 rounded-full">픽!</span>' : ''}
+                            </td>
+                            <td class="py-2 px-2 text-right text-gray-600 whitespace-nowrap">${v.rental.toLocaleString()}만</td>
+                            <td class="py-2 px-2 text-right text-gray-600 whitespace-nowrap">${mealTotal.toLocaleString()}만 <span class="text-[10px] text-gray-400">(${v.guests}명)</span></td>
+                            <td class="py-2 px-2 text-right font-cute text-sm whitespace-nowrap ${isHighest ? 'text-rose-600' : 'text-purple-700'}">${formatMoney(totalCost)}</td>
+                            <td class="py-2 px-2.5 text-gray-600 max-w-[160px] truncate" title="${v.perks || ''}">${v.perks || '-'}</td>
+                        </tr>
+                        `;
+                    }).join('');
+                }
+
+                venueContainer.innerHTML = appData.venueComparisons.map(v => {
+                    const mealTotal = Math.round(v.meal * v.guests);
+                    const totalCost = Math.round(v.rental + mealTotal);
+                    const isCheapest = (totals.length > 1 && totalCost === minTotal);
+                    const isHighest = (totals.length > 1 && totalCost === maxTotal);
+
+                    return `
+                    <div class="cute-card bg-white rounded-2xl p-4 border-2 ${v.selected ? 'border-purple-500 ring-2 ring-purple-200' : (isHighest ? 'border-rose-300' : 'border-purple-100')} flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex justify-between items-start gap-1">
+                                <div class="flex flex-wrap gap-1">
+                                    ${v.selected ? `<span class="bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">💖 최종 픽!</span>` : ''}
+                                    ${isHighest ? `<span class="bg-rose-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔥 최고 견적</span>` : ''}
+                                    ${isCheapest ? `<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">💰 최저 견적</span>` : ''}
+                                    <span class="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-full">${v.type}</span>
+                                </div>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="openVenueModal(${v.id})" class="text-gray-400 hover:text-purple-600 text-xs p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                                    <button onclick="deleteVenueCompare(${v.id})" class="text-gray-300 hover:text-rose-500 text-xs p-1" title="삭제"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+
+                            <h4 class="font-cute text-base sm:text-lg text-gray-800 mt-1.5">${v.name}</h4>
+
+                            <!-- 가격 상세 비교 박스 -->
+                            <div class="mt-2 bg-purple-50/70 p-2.5 rounded-xl border border-purple-100 space-y-1">
+                                <div class="flex justify-between text-[11px] text-gray-600">
+                                    <span>대관료</span>
+                                    <span class="font-bold">${v.rental.toLocaleString()}만원</span>
+                                </div>
+                                <div class="flex justify-between text-[11px] text-gray-600">
+                                    <span>식대 (${v.meal}만 × ${v.guests}명)</span>
+                                    <span class="font-bold">${mealTotal.toLocaleString()}만원</span>
+                                </div>
+                                <div class="border-t border-purple-200/70 pt-1 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-purple-800">총 예상 견적</span>
+                                    <span class="font-cute text-base sm:text-lg text-purple-700">${formatMoney(totalCost)}</span>
+                                </div>
+                            </div>
+
+                            <!-- 할 수 있는 것 / 포함 혜택 -->
+                            <div class="mt-2 space-y-1">
+                                <div class="text-[11px] bg-pink-50/70 text-pink-800 p-2 rounded-lg border border-pink-100">
+                                    <span class="font-bold">🎁 포함/혜택:</span> ${v.perks || '등록된 혜택 없음'}
+                                </div>
+                                <div class="text-[11px] bg-gray-50 text-gray-600 p-2 rounded-lg">
+                                    <span class="font-bold">💬 메모:</span> ${v.note || '후기 메모 없음'}
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="selectMainVenue(${v.id})" class="w-full ${v.selected ? 'bg-purple-100 text-purple-700' : 'bg-purple-500 hover:bg-purple-600 text-white'} font-bold text-xs py-2 rounded-xl transition">
+                            ${v.selected ? '✅ 현재 선택된 웨딩홀' : '이 웨딩홀로 결정하기'}
+                        </button>
+                    </div>
+                    `;
+                }).join('');
+            }
+
+            // 7. 결혼식 메타 정보 및 리스트 렌더링
             document.getElementById('wedding-venue').value = appData.weddingMeta.venue || '';
             document.getElementById('wedding-date').value = appData.weddingMeta.date || '';
             document.getElementById('wedding-memo').value = appData.weddingMeta.memo || '';
@@ -1105,9 +2064,10 @@
                             <span class="text-xs sm:text-sm font-medium ${w.done ? 'line-through text-gray-400' : 'text-gray-800'} leading-snug">${w.name}</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <span class="font-cute text-sm sm:text-base text-purple-700 whitespace-nowrap">${formatMoney(w.amount)}</span>
-                        <button onclick="deleteWeddingItem(${w.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm p-1"><i class="fa-solid fa-xmark"></i></button>
+                        <button onclick="openEditModal('wedding', ${w.id})" class="text-gray-400 hover:text-purple-600 text-xs sm:text-sm p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteWeddingItem(${w.id})" class="text-gray-300 hover:text-rose-500 text-xs sm:text-sm p-1" title="삭제"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 </div>
             `).join('');
@@ -1145,6 +2105,82 @@
                         }
                     },
                     cutout: '62%'
+                }
+            });
+        }
+
+        // 웨딩홀 견적 비교 막대 그래프 업데이트 함수 (가장 높은 곳 자동 강조)
+        function updateVenueChart(venues, maxTotal) {
+            const canvas = document.getElementById('venueChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const labels = venues.map(v => v.name);
+            const dataValues = venues.map(v => Math.round(v.rental + (v.meal * v.guests)));
+            const highestVenue = venues.find(v => Math.round(v.rental + (v.meal * v.guests)) === maxTotal);
+            const badgeEl = document.getElementById('venue-highest-badge');
+            if (badgeEl && highestVenue && venues.length > 0) {
+                badgeEl.innerText = `🔥 최고가: ${highestVenue.name} (${formatMoney(maxTotal)})`;
+            }
+
+            // 가장 높은 금액은 진한 코랄/로즈(#F43F5E)로 강조, 나머지는 파스텔 보라(#C084FC)
+            const bgColors = dataValues.map(val => (venues.length > 1 && val === maxTotal) ? '#F43F5E' : '#C084FC');
+            const borderColors = dataValues.map(val => (venues.length > 1 && val === maxTotal) ? '#E11D48' : '#A855F7');
+
+            if (venueChartInstance) {
+                venueChartInstance.data.labels = labels;
+                venueChartInstance.data.datasets[0].data = dataValues;
+                venueChartInstance.data.datasets[0].backgroundColor = bgColors;
+                venueChartInstance.data.datasets[0].borderColor = borderColors;
+                venueChartInstance.update();
+                return;
+            }
+
+            venueChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '총 예상 견적 (만원)',
+                        data: dataValues,
+                        backgroundColor: bgColors,
+                        borderColor: borderColors,
+                        borderWidth: 2,
+                        borderRadius: 10,
+                        barPercentage: 0.55
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `총 예상 견적: ${formatMoney(context.raw)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: { family: "'Noto Sans KR', sans-serif", size: 10 },
+                                callback: function(value) {
+                                    return value.toLocaleString() + '만';
+                                }
+                            },
+                            grid: { color: '#F3E8FF' }
+                        },
+                        x: {
+                            ticks: {
+                                font: { family: "'Noto Sans KR', sans-serif", size: 10, weight: 'bold' }
+                            },
+                            grid: { display: false }
+                        }
+                    }
                 }
             });
         }
