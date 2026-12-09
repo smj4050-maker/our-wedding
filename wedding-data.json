@@ -121,7 +121,7 @@
       "name": "집 대출관련 원금",
       "amount": 5000,
       "note": "",
-      "done": false
+      "done": true
     }
   ],
   "selectedWishId": 201,
