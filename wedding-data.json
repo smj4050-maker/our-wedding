@@ -114,6 +114,14 @@
       "amount": 10,
       "note": "손 없는 날 피해서 평일 예약 할인받기",
       "done": false
+    },
+    {
+      "id": 1796788574234,
+      "category": "매매/중도금",
+      "name": "집 대출관련 원금",
+      "amount": 5000,
+      "note": "",
+      "done": false
     }
   ],
   "selectedWishId": 201,
