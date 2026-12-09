@@ -147,8 +147,8 @@
   "loans": [
     {
       "id": 501,
-      "name": "신혼부부 디딤돌 주택구입대출",
-      "principal": 30000,
+      "name": "청년 주택구입대출",
+      "principal": 15000,
       "rate": 2.85,
       "years": 30,
       "method": "equal_pi",
