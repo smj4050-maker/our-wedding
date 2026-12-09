@@ -33,6 +33,16 @@
       "target": 5000,
       "date": "2027-03-01",
       "done": false
+    },
+    {
+      "id": 1796780532448,
+      "title": "신혼여행 비용",
+      "bank": "",
+      "account": "",
+      "current": 0,
+      "target": 1000,
+      "date": "2028-11-18",
+      "done": false
     }
   ],
   "houseItems": [
