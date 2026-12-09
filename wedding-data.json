@@ -1,0 +1,408 @@
+{
+  "coreDates": {
+    "weddingDate": "2026-12-09",
+    "houseDate": "2027-05-01"
+  },
+  "savings": [
+    {
+      "id": 1,
+      "title": "🏡 내 집 마련 종잣돈 통장",
+      "bank": "카카오뱅크 모임통장",
+      "account": "3333-01-9876543",
+      "current": 18500,
+      "target": 35000,
+      "date": "2027-05-01",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "💒 결혼식 & 본식 스냅 통장",
+      "bank": "토스뱅크 커플통장",
+      "account": "1000-22-3344556",
+      "current": 2400,
+      "target": 4000,
+      "date": "2026-11-14",
+      "done": false
+    },
+    {
+      "id": 3,
+      "title": "📺 신혼 가전 & 인테리어 통장",
+      "bank": "국민은행 주택청약·적금",
+      "account": "456702-04-112233",
+      "current": 1650,
+      "target": 5000,
+      "date": "2027-03-01",
+      "done": false
+    }
+  ],
+  "houseItems": [
+    {
+      "id": 101,
+      "category": "매매/중도금",
+      "name": "아파트 매매 계약금 (10% 선입금)",
+      "amount": 6500,
+      "note": "계약서 작성 당일 이체 및 영수증 수령",
+      "done": true
+    },
+    {
+      "id": 102,
+      "category": "매매/중도금",
+      "name": "중도금 1차 납부 (매도인 계좌)",
+      "amount": 20000,
+      "note": "중도금 대출 또는 예금 만기 해지 자금",
+      "done": false
+    },
+    {
+      "id": 103,
+      "category": "매매/중도금",
+      "name": "잔금 납부 및 소유권 이전 완료",
+      "amount": 38500,
+      "note": "등기부등본 근저당 말소 동시 진행 필수",
+      "done": false
+    },
+    {
+      "id": 104,
+      "category": "리모델링/수리",
+      "name": "전체 올수리 인테리어 (샷시/도배/강마루/중문)",
+      "amount": 2800,
+      "note": "업체 3곳 견적 비교 후 계약금 30%",
+      "done": false
+    },
+    {
+      "id": 105,
+      "category": "리모델링/수리",
+      "name": "거실·안방 욕실 2칸 수리 및 주방 싱크대 교체",
+      "amount": 850,
+      "note": "타일·수전 자재 직접 골라서 발주",
+      "done": false
+    },
+    {
+      "id": 106,
+      "category": "복비/법무사",
+      "name": "부동산 중개수수료(복비) + 법무사 소유권이전비",
+      "amount": 380,
+      "note": "현금영수증 발급 요청 및 법무통 견적 비교",
+      "done": false
+    },
+    {
+      "id": 107,
+      "category": "세금/체납정산",
+      "name": "생애최초 주택구입 취득세 감면 후 납부액",
+      "amount": 520,
+      "note": "부부합산 소득 요건 및 감면 신청서 준비",
+      "done": false
+    },
+    {
+      "id": 108,
+      "category": "세금/체납정산",
+      "name": "매도인 국세·지방세 체납 및 장기수선충당금 정산",
+      "amount": 65,
+      "note": "잔금일 관리사무소 정산 내역서 필수 확인!",
+      "done": false
+    },
+    {
+      "id": 109,
+      "category": "기타이사비",
+      "name": "포장이사 + 입주청소 + 줄눈/탄성코트 시공",
+      "amount": 260,
+      "note": "손 없는 날 피해서 평일 예약 할인받기",
+      "done": false
+    }
+  ],
+  "selectedWishId": 201,
+  "wishlist": [
+    {
+      "id": 201,
+      "title": "마포 래미안 리버뷰 103동",
+      "location": "마포구 아현동 (역세권 도보 4분)",
+      "pyeong": "25평 (방3 화2)",
+      "price": 65000,
+      "url": "https://land.naver.com",
+      "memo": "남동향 로열층! 기본형이라 전체 올수리 샷시 교체 필요함"
+    },
+    {
+      "id": 202,
+      "title": "성동 힐스테이트 포레 205동",
+      "location": "성동구 행당동 (초품아 단지)",
+      "pyeong": "24평 (판상형)",
+      "price": 62000,
+      "url": "https://land.naver.com",
+      "memo": "2년 전 부분 인테리어 완료, 부엌 넓고 채광 아주 좋음"
+    },
+    {
+      "id": 203,
+      "title": "영등포 푸르지오 센트럴 108동",
+      "location": "영등포구 당산동 (더블역세권)",
+      "pyeong": "26평 (확장형)",
+      "price": 68500,
+      "url": "https://land.naver.com",
+      "memo": "급매물 나옴! 지하주차장 엘리베이터 직결, 학군 우수"
+    }
+  ],
+  "loans": [
+    {
+      "id": 501,
+      "name": "신혼부부 디딤돌 주택구입대출",
+      "principal": 30000,
+      "rate": 2.85,
+      "years": 30,
+      "method": "equal_pi",
+      "note": "생애최초 우대금리 0.2%p + 청약저축 우대 적용"
+    },
+    {
+      "id": 502,
+      "name": "시중은행 보금자리 추가 주담대",
+      "principal": 10000,
+      "rate": 3.95,
+      "years": 30,
+      "method": "equal_p",
+      "note": "중도상환수수료 3년 후 면제, 여유자금 생기면 원금 상환"
+    }
+  ],
+  "appliances": [
+    {
+      "id": 301,
+      "category": "주방가전",
+      "name": "삼성 비스포크 4도어 키친핏 냉장고 + 김치냉장고",
+      "amount": 340,
+      "bought": true
+    },
+    {
+      "id": 302,
+      "category": "생활가전",
+      "name": "LG 트롬 오브제 워시타워 (세탁기25kg + 건조기21kg)",
+      "amount": 260,
+      "bought": true
+    },
+    {
+      "id": 303,
+      "category": "거실/계절",
+      "name": "LG 올레드 77인치 벽걸이 TV + 사운드바",
+      "amount": 320,
+      "bought": false
+    },
+    {
+      "id": 304,
+      "category": "거실/계절",
+      "name": "무풍 2in1 시스템/스탠드 에어컨 + 공기청정기",
+      "amount": 250,
+      "bought": false
+    },
+    {
+      "id": 305,
+      "category": "주방가전",
+      "name": "빌트인 14인용 식기세척기 + 로보락 로봇청소기",
+      "amount": 220,
+      "bought": false
+    },
+    {
+      "id": 306,
+      "category": "침실/가구",
+      "name": "시몬스 라지킹(LK) 매트리스 + 호텔식 침대 프레임",
+      "amount": 380,
+      "bought": false
+    },
+    {
+      "id": 307,
+      "category": "침실/가구",
+      "name": "패브릭 4인용 모듈 소파 + 세라믹 6인용 식탁세트",
+      "amount": 290,
+      "bought": false
+    }
+  ],
+  "weddingInfo": {
+    "venue": "강남 더채플앳청담 (커티지홀)",
+    "date": "2026-12-09",
+    "concept": "따뜻한 채플 분위기, 본식 스냅 2인 작가 + 아이폰 스냅 추가!"
+  },
+  "selectedVenueId": 601,
+  "venueComparisons": [
+    {
+      "id": 601,
+      "name": "더채플앳청담",
+      "type": "채플홀 / 단독홀",
+      "rental": 650,
+      "meal": 7,
+      "guests": 200,
+      "perks": "생화장식, 4중주 연주, 혼주메이크업 2인, 플라워샤워",
+      "cons": "주차 2시간 무료, 예식 간격 80분"
+    },
+    {
+      "id": 602,
+      "name": "빌라드지디 수서",
+      "type": "하우스웨딩 / 야외가든",
+      "rental": 780,
+      "meal": 8.2,
+      "guests": 200,
+      "perks": "야외 가든 애프터파티 가능, 통대관 프라이빗, 웰컴드링크",
+      "cons": "우천 시 실내 대체, 대관료 다소 높음"
+    },
+    {
+      "id": 603,
+      "name": "아펠가모 반포",
+      "type": "채플홀 / 밥펠가모",
+      "rental": 550,
+      "meal": 6.8,
+      "guests": 200,
+      "perks": "하객 식사 퀄리티 최고, 역 바로 앞 교통 편리, 폐백실 무료",
+      "cons": "동시 예식 층 분리, 주말 황금타임 마감 빠름"
+    }
+  ],
+  "weddingItems": [
+    {
+      "id": 401,
+      "category": "웨딩홀/식대",
+      "name": "웨딩홀 대관료 + 생화장식 + 보증인원 200명 식대",
+      "amount": 2050,
+      "done": true
+    },
+    {
+      "id": 402,
+      "category": "스드메",
+      "name": "스드메 패키지 (인물중심 스튜디오 + 본식 드레스 2벌)",
+      "amount": 380,
+      "done": true
+    },
+    {
+      "id": 403,
+      "category": "스냅/영상",
+      "name": "본식 스냅 2인 작가 + 원판 앨범 + 아이폰 스냅 추가",
+      "amount": 180,
+      "done": false
+    },
+    {
+      "id": 404,
+      "category": "스냅/영상",
+      "name": "본식 4K 풀영상 DVD 촬영",
+      "amount": 90,
+      "done": false
+    },
+    {
+      "id": 405,
+      "category": "예물/예단",
+      "name": "커플 웨딩밴드 (백금 다이아 가드링 포함)",
+      "amount": 320,
+      "done": false
+    },
+    {
+      "id": 406,
+      "category": "신혼여행/기타",
+      "name": "모바일·종이 청첩장 + 본식 부케 + 사회자/축가 사례비",
+      "amount": 110,
+      "done": false
+    }
+  ],
+  "honeymoonInfo": {
+    "destination": "스위스 인터라켄 & 이탈리아 로마·피렌체",
+    "period": "2026.11.15 ~ 2026.11.24 (8박 10일)",
+    "note": "융프라우 VIP 패스, 피렌체 허니문 스냅, 로마 야경 투어 예약!"
+  },
+  "honeymoonItems": [
+    {
+      "id": 801,
+      "category": "항공권/교통",
+      "name": "왕복 항공권 2인 + 스위스 트래블 패스 & 고속열차",
+      "amount": 360,
+      "memo": "발권 완료, 좌석 사전 지정",
+      "done": true
+    },
+    {
+      "id": 802,
+      "category": "숙소/리조트",
+      "name": "인터라켄 뷰 맛집 호텔(4박) + 로마·피렌체 부티크 호텔(4박)",
+      "amount": 320,
+      "memo": "조식 포함 조건으로 예약",
+      "done": true
+    },
+    {
+      "id": 803,
+      "category": "투어/액티비티",
+      "name": "피렌체 허니문 스냅 2시간 + 바티칸 반일 투어",
+      "amount": 65,
+      "memo": "작가님 컨택 완료",
+      "done": false
+    },
+    {
+      "id": 804,
+      "category": "식비/환전/쇼핑",
+      "name": "현지 식비·카페·기념품·면세점 쇼핑 예산 (유로/프랑 환전)",
+      "amount": 220,
+      "memo": "트래블월렛/트래블로그 카드 충전",
+      "done": false
+    },
+    {
+      "id": 805,
+      "category": "필수준비물",
+      "name": "여권 유효기간 6개월 확인 + 여행자보험 + 해외 유심/eSIM",
+      "amount": 15,
+      "memo": "출발 1주일 전 최종 점검",
+      "done": false
+    }
+  ],
+  "timelineEvents": [
+    {
+      "id": 701,
+      "category": "wedding",
+      "date": "2026-04-18",
+      "title": "양가 부모님 상견례",
+      "desc": "한정식 룸 예약 & 부모님 선물 준비",
+      "done": true
+    },
+    {
+      "id": 702,
+      "category": "wedding",
+      "date": "2026-05-10",
+      "title": "웨딩홀 투어 & 최종 계약",
+      "desc": "보증인원·식대 조건 체크 후 계약금 납부",
+      "done": true
+    },
+    {
+      "id": 703,
+      "category": "wedding",
+      "date": "2026-08-22",
+      "title": "웨딩 스튜디오 촬영 & 청첩장 주문",
+      "desc": "모바일·종이 청첩장 시안 확정 및 발주",
+      "done": false
+    },
+    {
+      "id": 704,
+      "category": "wedding",
+      "date": "2026-10-03",
+      "title": "청첩장 모임 & 본식 가봉",
+      "desc": "지인 모임 일정 잡기, 식전영상 제작",
+      "done": false
+    },
+    {
+      "id": 705,
+      "category": "wedding",
+      "date": "2026-11-14",
+      "title": "💒 대망의 우리 결혼식 D-DAY!",
+      "desc": "본식 스냅·DVD 체크 및 신혼여행 출발",
+      "done": false
+    },
+    {
+      "id": 706,
+      "category": "house",
+      "date": "2027-02-15",
+      "title": "아파트 매매 계약 & 계약금(10%)",
+      "desc": "등기부등본·체납여부 확인 후 특약 기재",
+      "done": false
+    },
+    {
+      "id": 707,
+      "category": "house",
+      "date": "2027-03-20",
+      "title": "주택담보대출(디딤돌) 신청 & 중도금",
+      "desc": "은행 서류 제출 및 인테리어 업체 미팅",
+      "done": false
+    },
+    {
+      "id": 708,
+      "category": "house",
+      "date": "2027-05-01",
+      "title": "🏡 잔금 처리 & 소유권 이전·입주!",
+      "desc": "대출 실행, 매도인 세금·관리비 정산 후 이사",
+      "done": false
+    }
+  ]
+}
