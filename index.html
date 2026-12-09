@@ -262,11 +262,17 @@
                     <h2 class="font-cute text-lg sm:text-2xl text-gray-800 flex items-center gap-2">
                         🐷 우리의 저축 통장 & 디데이 목표
                     </h2>
-                    <p class="text-[11px] sm:text-xs text-gray-500">목표 금액과 날짜(몇 년 몇 월)를 정하고 차곡차곡 채워가요!</p>
+                    <p class="text-[11px] sm:text-xs text-gray-500">목표 금액과 날짜를 정하고 모아요! 다 쓴 통장은 체크하면 총액에서 자동 제외돼요 ✅</p>
                 </div>
-                <button onclick="toggleModal('saving-modal')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-plus"></i> 새 저축 목표
-                </button>
+                <div class="flex flex-wrap items-center gap-2 ml-auto">
+                    <div class="bg-rose-50 px-3 py-1.5 rounded-2xl border border-rose-200 text-right">
+                        <span class="text-[10px] sm:text-xs text-rose-500 font-bold block">진행중 저축 총액 (완료 제외)</span>
+                        <span id="savings-section-total" class="font-cute text-sm sm:text-lg text-rose-600">0만원 / 목표 0만원</span>
+                    </div>
+                    <button onclick="toggleModal('saving-modal')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> 새 저축 목표
+                    </button>
+                </div>
             </div>
 
             <!-- 저축 목표 카드 그리드 -->
@@ -798,9 +804,9 @@
                 houseDate: "2027-05-01"
             },
             savings: [
-                { id: 1, title: "🏡 내 집 마련 종잣돈 통장", bank: "카카오뱅크 모임통장", account: "3333-01-9876543", current: 18500, target: 35000, date: "2027-05-01" },
-                { id: 2, title: "💒 결혼식 & 본식 스냅 통장", bank: "토스뱅크 커플통장", account: "1000-22-3344556", current: 2400, target: 4000, date: "2026-11-14" },
-                { id: 3, title: "📺 신혼 가전 & 인테리어 통장", bank: "국민은행 주택청약·적금", account: "456702-04-112233", current: 1650, target: 5000, date: "2027-03-01" }
+                { id: 1, title: "🏡 내 집 마련 종잣돈 통장", bank: "카카오뱅크 모임통장", account: "3333-01-9876543", current: 18500, target: 35000, date: "2027-05-01", done: false },
+                { id: 2, title: "💒 결혼식 & 본식 스냅 통장", bank: "토스뱅크 커플통장", account: "1000-22-3344556", current: 2400, target: 4000, date: "2026-11-14", done: false },
+                { id: 3, title: "📺 신혼 가전 & 인테리어 통장", bank: "국민은행 주택청약·적금", account: "456702-04-112233", current: 1650, target: 5000, date: "2027-03-01", done: false }
             ],
             houseItems: [
                 { id: 101, category: "매매/중도금", name: "아파트 매매 계약금 (10% 선입금)", amount: 6500, note: "계약서 작성 당일 이체 및 영수증 수령", done: true },
@@ -1153,13 +1159,23 @@
                 account,
                 current,
                 target,
-                date
+                date,
+                done: false
             });
 
             e.target.reset();
             toggleModal('saving-modal');
             saveData();
             showToast('새 저축 목표 통장이 등록되었어요! 🐷', '💰');
+        }
+
+        function toggleSavingDone(id) {
+            const s = appData.savings.find(item => item.id === id);
+            if (s) {
+                s.done = !s.done;
+                saveData();
+                showToast(s.done ? `'${s.title}' 완료 체크! 모은 돈 총액에서 제외되었어요 ✅` : `'${s.title}' 다시 진행중 총액에 포함되었어요! 💰`, '🐷');
+            }
         }
 
         function addMoneyToSaving(id, amount) {
@@ -2187,10 +2203,10 @@
         // ================= 9. 전체 화면 렌더링 & 차트 업데이트 =================
         function renderAll() {
             // 0. 핵심 디데이(결혼식 / 내 집 마련) 렌더링
-            renderCoreDdays();
-
-            // 1. 금액 합계 계산
-            const totalSaved = appData.savings.reduce((sum, s) => sum + s.current, 0);
+            // 1. 금액 합계 계산 (완료 체크된 저축 통장은 총액에서 제외)
+            const activeSavings = appData.savings.filter(s => !s.done);
+            const totalSaved = activeSavings.reduce((sum, s) => sum + Number(s.current || 0), 0);
+            const totalSavingTarget = activeSavings.reduce((sum, s) => sum + Number(s.target || 0), 0);
             const houseTotal = appData.houseItems.reduce((sum, i) => sum + i.amount, 0);
             const applianceTotal = appData.appliances.reduce((sum, i) => sum + i.amount, 0);
             const weddingTotal = appData.weddingItems.reduce((sum, i) => sum + i.amount, 0);
@@ -2214,6 +2230,10 @@
             document.getElementById('total-saved-display').innerText = formatMoney(totalSaved);
             document.getElementById('total-remaining-display').innerText = formatMoney(remainingAmount);
             document.getElementById('total-needed-display').innerText = formatMoney(totalNeeded);
+            const savingsSectionTotalEl = document.getElementById('savings-section-total');
+            if (savingsSectionTotalEl) {
+                savingsSectionTotalEl.innerText = `${formatMoney(totalSaved)} / 목표 ${formatMoney(totalSavingTarget)}`;
+            }
 
             // 카테고리 요약 & 각 탭 총계 반영
             document.getElementById('summary-house').innerText = formatMoney(houseTotal);
@@ -2252,17 +2272,34 @@
                 ` : '';
 
                 return `
-                    <div class="cute-card p-3.5 sm:p-4 flex flex-col justify-between space-y-2.5 sm:space-y-3">
+                    <div class="cute-card p-3.5 sm:p-4 flex flex-col justify-between space-y-2.5 sm:space-y-3 ${s.done ? 'bg-gray-50/90 border-gray-200 opacity-75' : ''}">
                         <div class="flex justify-between items-start gap-2">
-                            <div class="min-w-0">
-                                <span class="inline-block bg-rose-100 text-rose-600 text-[11px] font-bold px-2 py-0.5 rounded-full mb-1">
-                                    ${ddayInfo.dday} (${ddayInfo.text})
-                                </span>
-                                <h4 class="font-cute text-base sm:text-lg text-gray-800 truncate">${s.title}</h4>
+                            <div class="flex items-start gap-2 min-w-0">
+                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSavingDone(${s.id})" title="완료/사용완료 체크 (총액에서 제외)" class="mt-1 w-4 h-4 sm:w-5 sm:h-5 accent-rose-500 rounded cursor-pointer shrink-0">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1 mb-1">
+                                        <span class="inline-block ${s.done ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600'} text-[11px] font-bold px-2 py-0.5 rounded-full">
+                                            ${s.done ? '✅ 사용·완료 (총액 제외됨)' : `${ddayInfo.dday} (${ddayInfo.text})`}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-cute text-base sm:text-lg ${s.done ? 'line-through text-gray-400' : 'text-gray-800'} truncate">${s.title}</h4>
+                                </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <button onclick="openEditModal('saving', ${s.id})" class="text-gray-400 hover:text-rose-500 text-xs p-1" title="수정"><i class="fa-solid fa-pen"></i></button>
                                 <button onclick="deleteSavingGoal(${s.id})" class="text-gray-300 hover:text-rose-500 text-xs p-1" title="삭제"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+
+                        ${bankBadgeHtml}
+
+                        <div>
+                            <div class="flex justify-between text-[11px] sm:text-xs font-bold mb-1">
+                                <span class="${s.done ? 'text-gray-400 line-through' : 'text-rose-500'}">${formatMoney(s.current)}</span>
+                                <span class="text-gray-400">목표 ${formatMoney(s.target)} (${pct}%)</span>
+                            </div>
+                            <div class="w-full bg-pink-100 h-3 rounded-full overflow-hidden">
+                                <div class="${s.done ? 'bg-gray-400' : 'bg-gradient-to-r from-pink-400 to-rose-500'} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                             </div>
                         </div>
 
