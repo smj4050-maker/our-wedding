@@ -57,15 +57,6 @@
   ],
   "houseItems": [
     {
-      "id": 1796780351444,
-      "category": "매매/중도금",
-      "name": "🏡 [선택매물] 삼호아파트 (25평 (방3 화1))",
-      "amount": 15000,
-      "note": "울산 남구",
-      "done": false,
-      "isLinkedWish": true
-    },
-    {
       "id": 104,
       "category": "리모델링/수리",
       "name": "전체 올수리 인테리어 (샷시/도배/강마루/중문)",
