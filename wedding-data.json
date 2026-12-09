@@ -384,6 +384,14 @@
       "amount": 0,
       "memo": "출발 2주 전 최종 체크",
       "done": false
+    },
+    {
+      "id": 1796797475256,
+      "category": "숙소/리조트",
+      "name": "서핑캠프(트립+숙소) - 2박",
+      "amount": 60,
+      "memo": "",
+      "done": false
     }
   ]
 }
