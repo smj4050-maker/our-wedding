@@ -400,6 +400,14 @@
       "amount": 10,
       "memo": "",
       "done": false
+    },
+    {
+      "id": 1796798211907,
+      "category": "투어/액티비티",
+      "name": "발리 남부투어",
+      "amount": 10,
+      "memo": "",
+      "done": false
     }
   ]
 }
